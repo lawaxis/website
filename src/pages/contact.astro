@@ -1,109 +1,354 @@
 ---
 import MainLayout from '../layouts/MainLayout.astro';
 ---
-<MainLayout title="Contact & Consultation | LAWAXIS & CO.">
+<MainLayout title="Contact & Consultation | LAWAXIS & CO., Rohini Delhi">
   <div class="page-banner">
-    <h1>Contact & Consultation</h1>
-    <p>Visit our chamber in Sector-17, Rohini, Delhi or send your query directly</p>
+    <span class="banner-tag">Get In Touch</span>
+    <h1>Book a Confidential Consultation</h1>
+    <p>Visit our chamber in Sector-17, Rohini, New Delhi or connect directly via WhatsApp or Email</p>
   </div>
 
-  <section>
-    <div class="container" style="display: grid; grid-template-columns: repeat(auto-fit, minmax(320px, 1fr)); gap: 3rem;">
-      <!-- Chamber Info -->
-      <div>
-        <h2 style="color: var(--navy); margin-bottom: 1.25rem; font-size: 1.8rem;">Chamber Details</h2>
+  <section class="contact-section">
+    <div class="container">
+      <div class="contact-grid">
+        <!-- Left Column: Chamber Info & Live Map -->
+        <div class="chamber-card">
+          <h2>Chamber & Contact Details</h2>
+          <p class="subtitle">LAWAXIS & CO. — Advocates & Legal Consultants</p>
 
-        <div style="background: var(--bg-slate); padding: 1.5rem; border-radius: 8px; border: 1px solid var(--border); margin-bottom: 1.5rem;">
-          <h3 style="color: var(--navy); font-size: 1.15rem; margin-bottom: 0.5rem;">LAWAXIS & CO.</h3>
-          <p style="color: var(--text-muted); font-size: 0.95rem; margin-bottom: 1rem;">
-            <strong>Address:</strong> A-4/113, Pocket 4, Sector-17, Rohini, Delhi – 110089
-          </p>
-          <a href="https://maps.app.goo.gl/VkSYaFN2rPdHS8gp6?g_st=aw" target="_blank" rel="noopener" class="btn-gold" style="font-size: 0.88rem;">
-            Open Location in Google Maps &rarr;
-          </a>
+          <div class="info-item">
+            <div class="icon">📍</div>
+            <div>
+              <strong>Chamber Address</strong>
+              <p>A-4/113, Sector-17, Rohini, Delhi – 110089</p>
+            </div>
+          </div>
+
+          <div class="info-item">
+            <div class="icon">👨‍⚖️</div>
+            <div>
+              <strong>Adv. Digvijay Kumar Singh (Managing Partner)</strong>
+              <p>Enrolment No.: D/3180/2024</p>
+              <p><a href="tel:+919310105228">+91-9310105228</a> | <a href="mailto:advdigvijay15@gmail.com">advdigvijay15@gmail.com</a></p>
+            </div>
+          </div>
+
+          <div class="info-item">
+            <div class="icon">👩‍⚖️</div>
+            <div>
+              <strong>Adv. Pooja Jha (Partner)</strong>
+              <p>Enrolment No.: D/817/2025</p>
+              <p><a href="tel:+919599301902">+91-9599301902</a> | <a href="mailto:advpoojajha1@gmail.com">advpoojajha1@gmail.com</a></p>
+            </div>
+          </div>
+
+          <div class="info-item">
+            <div class="icon">🕒</div>
+            <div>
+              <strong>Consultation Hours</strong>
+              <p>Monday – Saturday: 10:00 AM – 7:00 PM IST</p>
+            </div>
+          </div>
+
+          <!-- Embedded Google Map -->
+          <div class="map-box">
+            <iframe
+              title="LAWAXIS & CO. Chamber Location - Sector 17 Rohini Delhi"
+              src="https://maps.google.com/maps?q=A-4%2F113%2C%20Sector-17%2C%20Rohini%2C%20Delhi%20110089&t=&z=16&ie=UTF8&iwloc=&output=embed"
+              width="100%"
+              height="240"
+              style="border:0;"
+              allowfullscreen=""
+              loading="lazy"
+              referrerpolicy="no-referrer-when-downgrade">
+            </iframe>
+          </div>
+
+          <div class="map-actions">
+            <a href="https://share.google/L9WBP467pk9Q1H25k" target="_blank" rel="noopener noreferrer" class="btn-outline-dark">
+              Open in Google Maps App &rarr;
+            </a>
+            <a href="https://wa.me/919310105228?text=Hello%20LAWAXIS%20%26%20CO.%2C%20I%20would%20like%20to%20schedule%20a%20legal%20consultation." target="_blank" rel="noopener noreferrer" class="btn-whatsapp">
+              Direct WhatsApp Chat
+            </a>
+          </div>
         </div>
 
-        <div style="border: 1px solid var(--border); padding: 1.5rem; border-radius: 8px; margin-bottom: 1rem;">
-          <h4 style="color: var(--navy); margin-bottom: 0.3rem;">Adv. Digvijay Kumar Singh (Managing Partner)</h4>
-          <p style="font-size: 0.9rem; color: var(--text-muted);">Enrolment No.: D/3180/2024</p>
-          <p style="font-size: 0.94rem; margin-top: 0.4rem;"><strong>Mobile / WhatsApp:</strong> <a href="tel:+919310105228" style="color: var(--gold-dark); font-weight: 600;">+91-9310105228</a></p>
-          <p style="font-size: 0.94rem; margin-top: 0.4rem;"><strong>Mobile / WhatsApp:</strong> <a href="tel:+918178068181" style="color: var(--gold-dark); font-weight: 600;">+91-8178068181</a></p>
-          <p style="font-size: 0.94rem;"><strong>Email:</strong> <a href="mailto:advdigvijay15@gmail.com" style="color: var(--navy);">advdigvijay15@gmail.com</a></p>
+        <!-- Right Column: Dual WhatsApp + Email Consultation Form -->
+        <div class="form-card">
+          <h2>Schedule Your Consultation</h2>
+          <p class="subtitle">Submit your query directly to our inbox or send instantly via WhatsApp.</p>
+
+          <form id="consultationForm" action="https://formsubmit.co/advdigvijay15@gmail.com" method="POST">
+            <!-- FormSubmit Configuration -->
+            <input type="hidden" name="_subject" value="New Legal Consultation Request - LAWAXIS & CO." />
+            <input type="hidden" name="_captcha" value="false" />
+            <input type="hidden" name="_template" value="table" />
+
+            <div class="form-row">
+              <div class="form-group">
+                <label for="clientName">Full Name *</label>
+                <input type="text" id="clientName" name="Name" required placeholder="Enter your full name" />
+              </div>
+              <div class="form-group">
+                <label for="clientPhone">Mobile / WhatsApp Number *</label>
+                <input type="tel" id="clientPhone" name="Phone" required placeholder="+91 98XXXXXXXX" />
+              </div>
+            </div>
+
+            <div class="form-row">
+              <div class="form-group">
+                <label for="clientEmail">Email Address</label>
+                <input type="email" id="clientEmail" name="Email" placeholder="name@example.com" />
+              </div>
+              <div class="form-group">
+                <label for="practiceArea">Practice Area *</label>
+                <select id="practiceArea" name="Practice_Area" required>
+                  <option value="Income Tax, GST & Compliance">Income Tax, GST & Compliance</option>
+                  <option value="Civil & Commercial Litigation">Civil & Commercial Litigation</option>
+                  <option value="Criminal Litigation & Bail">Criminal Litigation & Bail</option>
+                  <option value="Cheque Bounce (Section 138 NI Act)">Cheque Bounce (Section 138 NI Act)</option>
+                  <option value="Matrimonial & Family Law">Matrimonial & Family Law</option>
+                  <option value="Consumer Protection & MACT">Consumer Protection & MACT</option>
+                  <option value="Labour & Employees Compensation">Labour & Employees Compensation</option>
+                  <option value="Legal Drafting, Contracts & Opinions">Legal Drafting, Contracts & Opinions</option>
+                </select>
+              </div>
+            </div>
+
+            <div class="form-group">
+              <label for="preferredPartner">Preferred Counsel</label>
+              <select id="preferredPartner" name="Preferred_Counsel">
+                <option value="Adv. Digvijay Kumar Singh (+91-9310105228)">Adv. Digvijay Kumar Singh (Managing Partner)</option>
+                <option value="Adv. Pooja Jha (+91-9599301902)">Adv. Pooja Jha (Partner)</option>
+                <option value="Any Available Partner">Any Available Partner</option>
+              </select>
+            </div>
+
+            <div class="form-group">
+              <label for="caseBrief">Brief Summary of Matter *</label>
+              <textarea id="caseBrief" name="Message" rows="4" required placeholder="Please briefly describe your legal or taxation query..."></textarea>
+            </div>
+
+            <div class="btn-group">
+              <button type="submit" class="btn-gold">Send via Email</button>
+              <button type="button" id="whatsappSubmitBtn" class="btn-whatsapp-solid">Send via WhatsApp</button>
+            </div>
+            <p id="formFeedback" class="feedback-msg"></p>
+          </form>
         </div>
-
-        <div style="border: 1px solid var(--border); padding: 1.5rem; border-radius: 8px;">
-          <h4 style="color: var(--navy); margin-bottom: 0.3rem;">Adv. Pooja Jha (Partner)</h4>
-          <p style="font-size: 0.9rem; color: var(--text-muted);">Enrolment No.: D/817/2025</p>
-          <p style="font-size: 0.94rem; margin-top: 0.4rem;"><strong>Mobile / WhatsApp:</strong> <a href="tel:+919599301902" style="color: var(--gold-dark); font-weight: 600;">+91-9599301902</a></p>
-          <p style="font-size: 0.94rem;"><strong>Email:</strong> <a href="mailto:advpoojajha1@gmail.com" style="color: var(--navy);">advpoojajha1@gmail.com</a></p>
-        </div>
-      </div>
-
-      <!-- Consultation Form (Sends Directly to WhatsApp) -->
-      <div style="background: var(--bg-slate); padding: 2.25rem; border-radius: 10px; border: 1px solid var(--border);">
-        <h2 style="color: var(--navy); margin-bottom: 0.5rem; font-size: 1.6rem;">Request an Appointment</h2>
-        <p style="color: var(--text-muted); font-size: 0.9rem; margin-bottom: 1.5rem;">Fill in your details to initiate a direct consultation request via WhatsApp.</p>
-
-        <form id="waConsultForm">
-          <div style="margin-bottom: 1rem;">
-            <label style="display: block; font-weight: 600; font-size: 0.88rem; margin-bottom: 0.35rem;">Full Name *</label>
-            <input type="text" id="clientName" required placeholder="Enter your full name" style="width: 100%; padding: 0.75rem; border: 1px solid var(--border); border-radius: 5px;" />
-          </div>
-
-          <div style="margin-bottom: 1rem;">
-            <label style="display: block; font-weight: 600; font-size: 0.88rem; margin-bottom: 0.35rem;">Contact Number *</label>
-            <input type="tel" id="clientPhone" required placeholder="+91 98XXXXXXXX" style="width: 100%; padding: 0.75rem; border: 1px solid var(--border); border-radius: 5px;" />
-          </div>
-
-          <div style="margin-bottom: 1rem;">
-            <label style="display: block; font-weight: 600; font-size: 0.88rem; margin-bottom: 0.35rem;">Practice Area</label>
-            <select id="practiceSelect" style="width: 100%; padding: 0.75rem; border: 1px solid var(--border); border-radius: 5px;">
-              <option>Income Tax, GST, VAT & Regulatory Compliance</option>
-              <option>Civil Litigation & Recovery Matters</option>
-              <option>Consumer Protection Litigation</option>
-              <option>Criminal Litigation, Bail, Trial, Revision & Appeals</option>
-              <option>Matrimonial & Family Law</option>
-              <option>Negotiable Instruments Act (Cheque Bounce)</option>
-              <option>Labour Law, Employees Compensation & MACT</option>
-              <option>Legal Drafting, Contracts & Opinions</option>
-              <option>e-Filing & Court Practice</option>
-            </select>
-          </div>
-
-          <div style="margin-bottom: 1.25rem;">
-            <label style="display: block; font-weight: 600; font-size: 0.88rem; margin-bottom: 0.35rem;">Brief Summary of Matter *</label>
-            <textarea id="matterDesc" rows="4" required placeholder="Briefly describe your legal or taxation query..." style="width: 100%; padding: 0.75rem; border: 1px solid var(--border); border-radius: 5px;"></textarea>
-          </div>
-
-          <button type="submit" class="btn-gold" style="width: 100%; font-size: 1rem;">Send via WhatsApp</button>
-        </form>
       </div>
     </div>
   </section>
 
-  <script>
-    // Auto-select service from URL query param if clicked from Practice Areas page
-    const params = new URLSearchParams(window.location.search);
-    const preselected = params.get('service');
-    const selectEl = document.getElementById('practiceSelect') as HTMLSelectElement | null;
-    if (preselected && selectEl) {
-      for (let i = 0; i < selectEl.options.length; i++) {
-        if (selectEl.options[i].text === preselected) {
-          selectEl.selectedIndex = i;
-          break;
-        }
+  <style>
+    .banner-tag {
+      display: inline-block;
+      color: var(--gold);
+      font-size: 0.8rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 2px;
+      margin-bottom: 0.5rem;
+    }
+    .contact-section {
+      background: var(--bg-slate);
+      padding: 4.5rem 0;
+    }
+    .contact-grid {
+      display: grid;
+      grid-template-columns: 1fr 1.1fr;
+      gap: 2.5rem;
+      align-items: start;
+    }
+    .chamber-card, .form-card {
+      background: var(--white);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 2.25rem;
+      box-shadow: 0 10px 25px rgba(11, 19, 43, 0.05);
+    }
+    .chamber-card h2, .form-card h2 {
+      color: var(--navy);
+      font-size: 1.65rem;
+      margin-bottom: 0.35rem;
+    }
+    .subtitle {
+      color: var(--text-muted);
+      font-size: 0.92rem;
+      margin-bottom: 1.75rem;
+    }
+    .info-item {
+      display: flex;
+      gap: 1rem;
+      margin-bottom: 1.25rem;
+      align-items: flex-start;
+    }
+    .info-item .icon {
+      font-size: 1.25rem;
+      background: rgba(197, 155, 39, 0.14);
+      width: 38px;
+      height: 38px;
+      border-radius: 8px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+    .info-item strong {
+      display: block;
+      color: var(--navy);
+      font-size: 0.95rem;
+    }
+    .info-item p {
+      color: var(--text-muted);
+      font-size: 0.9rem;
+      margin: 0.1rem 0;
+    }
+    .info-item a {
+      color: var(--gold-dark);
+      font-weight: 600;
+    }
+    .info-item a:hover {
+      text-decoration: underline;
+    }
+    .map-box {
+      margin-top: 1.5rem;
+      border-radius: 8px;
+      overflow: hidden;
+      border: 1px solid var(--border);
+    }
+    .map-actions {
+      display: flex;
+      gap: 0.75rem;
+      margin-top: 1rem;
+      flex-wrap: wrap;
+    }
+    .btn-outline-dark {
+      flex: 1;
+      text-align: center;
+      padding: 0.65rem 1rem;
+      border: 1px solid var(--navy);
+      color: var(--navy);
+      border-radius: 6px;
+      font-weight: 600;
+      font-size: 0.88rem;
+      transition: 0.25s;
+    }
+    .btn-outline-dark:hover {
+      background: var(--navy);
+      color: var(--white);
+    }
+    .btn-whatsapp {
+      flex: 1;
+      text-align: center;
+      padding: 0.65rem 1rem;
+      background: #16a34a;
+      color: var(--white);
+      border-radius: 6px;
+      font-weight: 600;
+      font-size: 0.88rem;
+      transition: 0.25s;
+    }
+    .btn-whatsapp:hover {
+      background: #15803d;
+    }
+    .form-row {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 1rem;
+    }
+    .form-group {
+      margin-bottom: 1.15rem;
+    }
+    .form-group label {
+      display: block;
+      font-size: 0.85rem;
+      font-weight: 600;
+      color: var(--navy);
+      margin-bottom: 0.35rem;
+    }
+    .form-group input,
+    .form-group select,
+    .form-group textarea {
+      width: 100%;
+      padding: 0.72rem 0.85rem;
+      border: 1px solid var(--border);
+      border-radius: 6px;
+      font-family: inherit;
+      font-size: 0.93rem;
+      color: var(--text-main);
+    }
+    .form-group input:focus,
+    .form-group select:focus,
+    .form-group textarea:focus {
+      outline: none;
+      border-color: var(--gold);
+    }
+    .btn-group {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 0.85rem;
+      margin-top: 0.5rem;
+    }
+    .btn-whatsapp-solid {
+      background: #16a34a;
+      color: var(--white);
+      padding: 0.75rem 1.2rem;
+      border-radius: 5px;
+      font-weight: 700;
+      border: none;
+      cursor: pointer;
+      font-size: 0.94rem;
+      transition: 0.25s;
+    }
+    .btn-whatsapp-solid:hover {
+      background: #15803d;
+    }
+    .feedback-msg {
+      margin-top: 0.9rem;
+      font-size: 0.88rem;
+      font-weight: 600;
+      color: #15803d;
+    }
+    @media (max-width: 880px) {
+      .contact-grid, .form-row, .btn-group {
+        grid-template-columns: 1fr;
+      }
+      .chamber-card, .form-card {
+        padding: 1.5rem;
       }
     }
+  </style>
 
-    document.getElementById('waConsultForm')?.addEventListener('submit', (e) => {
-      e.preventDefault();
-      const name = (document.getElementById('clientName') as HTMLInputElement).value.trim();
-      const phone = (document.getElementById('clientPhone') as HTMLInputElement).value.trim();
-      const area = selectEl ? selectEl.value : '';
-      const desc = (document.getElementById('matterDesc') as HTMLTextAreaElement).value.trim();
+  <script>
+    const waBtn = document.getElementById('whatsappSubmitBtn');
+    const feedback = document.getElementById('formFeedback');
 
-      const text = `Hello LAWAXIS & CO.,%0A*Name:* ${encodeURIComponent(name)}%0A*Phone:* ${encodeURIComponent(phone)}%0A*Practice Area:* ${encodeURIComponent(area)}%0A*Matter:* ${encodeURIComponent(desc)}`;
-      window.open(`https://wa.me/919310105228?text=${text}`, '_blank');
+    waBtn?.addEventListener('click', () => {
+      const name = (document.getElementById('clientName') as HTMLInputElement)?.value.trim();
+      const phone = (document.getElementById('clientPhone') as HTMLInputElement)?.value.trim();
+      const area = (document.getElementById('practiceArea') as HTMLSelectElement)?.value;
+      const partner = (document.getElementById('preferredPartner') as HTMLSelectElement)?.value;
+      const brief = (document.getElementById('caseBrief') as HTMLTextAreaElement)?.value.trim();
+
+      if (!name || !phone || !brief) {
+        if (feedback) {
+          feedback.style.color = '#dc2626';
+          feedback.textContent = 'Please fill in your Name, Mobile Number, and Case Summary first.';
+        }
+        return;
+      }
+
+      // Route to selected partner's WhatsApp number
+      const targetNumber = partner.includes('Pooja') ? '919599301902' : '919310105228';
+      const text = `*New Consultation Request - LAWAXIS & CO.*%0A%0A*Name:* ${encodeURIComponent(name)}%0A*Phone:* ${encodeURIComponent(phone)}%0A*Practice Area:* ${encodeURIComponent(area)}%0A*Preferred Counsel:* ${encodeURIComponent(partner)}%0A*Brief:* ${encodeURIComponent(brief)}`;
+
+      window.open(`https://wa.me/${targetNumber}?text=${text}`, '_blank');
+      if (feedback) {
+        feedback.style.color = '#15803d';
+        feedback.textContent = 'Opening WhatsApp with your consultation details...';
+      }
     });
   </script>
 </MainLayout>
