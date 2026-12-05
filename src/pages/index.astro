@@ -1,92 +1,1619 @@
 ---
-import { Container, FeatureCard } from '@components/odyssey-theme';
-
-import Layout from '../layouts/Page.astro';
-import HomeHeroSection from '../components/sections/heros/HomeHeroSection.astro';
+// src/pages/index.astro - LawAxis & Co. (Complete Homepage)
 ---
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>LawAxis & Co. | Make Compliance Easy - Legal, Taxation & Corporate Advisory</title>
+  <meta name="description" content="LawAxis & Co. - Integrated Legal Services, Valuation, Corporate Policies, Government Compliances (ROC/GST/TDS), and Taxation Advisory across India." />
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Playfair+Display:wght@600;700&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --primary: #0f172a;
+      --primary-mid: #1e293b;
+      --accent: #d97706;
+      --accent-gold: #c59b27;
+      --accent-hover: #b45309;
+      --blue-brand: #1d4ed8;
+      --bg-soft: #f8fafc;
+      --bg-card: #ffffff;
+      --text-main: #0f172a;
+      --text-muted: #475569;
+      --border: #e2e8f0;
+      --shadow-sm: 0 4px 12px rgba(15, 23, 42, 0.05);
+      --shadow-md: 0 14px 30px rgba(15, 23, 42, 0.09);
+      --radius: 12px;
+      --transition: all 0.28s cubic-bezier(0.25, 0.8, 0.25, 1);
+    }
 
-<Layout>
-	<HomeHeroSection />
-	<Container>
-		<section class="feature-card__section">
-			<h2>Landing Pages</h2>
-			<p>
-				Use one of our landing pages to jumpstart your website or
-				ad campaign.
-			</p>
-			<div class="feature-card__grid">
-				<FeatureCard href="/landing-pages/landing-1" title="Landing Page 1" imgSrc="/assets/images/home/screenshots/landing-1">
-				</FeatureCard>
-				<FeatureCard href="/landing-pages/landing-2" title="Landing Page 2" imgSrc="/assets/images/home/screenshots/landing-2">
-				</FeatureCard>
-			</div>
-		</section>
-	</Container>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+      scroll-behavior: smooth;
+    }
 
-	<Container>
-		<section class="feature-card__section">
-			<h2>Company Pages</h2>
-			<p>
-				Use one of our prebuilt company pages for your about page, contact page,
-				legal pages, blog posts, etc.
-			</p>
-			<div class="feature-card__grid">
-				<FeatureCard href="/company/about" title="About Page" imgSrc="/assets/images/home/screenshots/about">
-				</FeatureCard>
-				<FeatureCard href="/company/contact" title="Contact Page" imgSrc="/assets/images/home/screenshots/contact">
-				</FeatureCard>
-				<FeatureCard href="/blog/" title="Blog Page" imgSrc="/assets/images/home/screenshots/blog">
-				</FeatureCard>
-				<FeatureCard
-					href="/blog/posts/remote-work-mental-health"
-					title="Blog Post"
-          imgSrc="/assets/images/home/screenshots/blog-post"
-				>
-				</FeatureCard>
-				<FeatureCard
-					href="/company/legal"
-					imgSrc="/assets/images/home/screenshots/legal"
-					title="Legal Page"
-				>
-				</FeatureCard>
-			</div>
-		</section>
-	</Container>
+    body {
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      color: var(--text-main);
+      background: #ffffff;
+      line-height: 1.6;
+      overflow-x: hidden;
+    }
 
-	<Container>
-		<section class="feature-card__section">
-			<h2>Theme Pages</h2>
-			<p>Learn more about how to set up and use the Odyssey Theme.</p>
-			<div class="feature-card__grid">
-				<FeatureCard
-					href="/theme/get-started"
-					imgSrc="/assets/images/home/screenshots/get-started"
-					title="Get Started"
-				>
-				</FeatureCard>
-				<FeatureCard
-					href="/theme/style-guide"
-					imgSrc="/assets/images/home/screenshots/style-guide"
-					title="Style Guide"
-				>
-				</FeatureCard>
-			</div>
-		</section>
-	</Container>
-</Layout>
+    h1, h2, .serif {
+      font-family: 'Playfair Display', serif;
+    }
 
-<style>
-	.feature-card__section {
-		margin: var(--section-margin) auto;
-	}
-	.feature-card__grid {
-		display: grid;
-		grid-template-columns: repeat(2, 1fr);
-		gap: var(--theme-grid-gap);
-	}
-	@media (max-width: 768px) {
-		.feature-card__grid {
-			grid-template-columns: 1fr;
-		}
-	}
-</style>
+    a {
+      text-decoration: none;
+      color: inherit;
+    }
+
+    /* Bar Council Disclaimer Modal */
+    .bci-overlay {
+      position: fixed;
+      inset: 0;
+      background: rgba(15, 23, 42, 0.86);
+      backdrop-filter: blur(6px);
+      z-index: 9999;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 1.25rem;
+    }
+
+    .bci-overlay.hidden {
+      display: none;
+    }
+
+    .bci-box {
+      background: #ffffff;
+      max-width: 600px;
+      width: 100%;
+      border-radius: 14px;
+      padding: 2rem;
+      border-top: 5px solid var(--accent-gold);
+      box-shadow: 0 25px 50px rgba(0, 0, 0, 0.35);
+    }
+
+    .bci-box h3 {
+      font-size: 1.35rem;
+      color: var(--primary);
+      margin-bottom: 0.75rem;
+    }
+
+    .bci-box p {
+      font-size: 0.9rem;
+      color: var(--text-muted);
+      margin-bottom: 0.9rem;
+    }
+
+    /* Top Bar */
+    .topbar {
+      background: var(--primary);
+      color: #cbd5e1;
+      font-size: 0.82rem;
+      padding: 0.5rem 1.5rem;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+    }
+
+    .topbar-inner {
+      max-width: 1240px;
+      margin: 0 auto;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 0.5rem;
+    }
+
+    .topbar-links {
+      display: flex;
+      gap: 1.25rem;
+      align-items: center;
+    }
+
+    .topbar-links span strong {
+      color: #fbbf24;
+    }
+
+    /* Header & Navbar */
+    header {
+      position: sticky;
+      top: 0;
+      z-index: 1000;
+      background: rgba(255, 255, 255, 0.98);
+      backdrop-filter: blur(10px);
+      border-bottom: 1px solid var(--border);
+      box-shadow: 0 2px 10px rgba(15, 23, 42, 0.03);
+    }
+
+    .nav-wrap {
+      max-width: 1240px;
+      margin: 0 auto;
+      padding: 0.9rem 1.5rem;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 1rem;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 0.65rem;
+    }
+
+    .brand-icon {
+      width: 40px;
+      height: 40px;
+      background: var(--primary);
+      color: #fbbf24;
+      border-radius: 8px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-weight: 800;
+      font-size: 1.2rem;
+      font-family: 'Playfair Display', serif;
+    }
+
+    .brand-text {
+      display: flex;
+      flex-direction: column;
+    }
+
+    .brand-title {
+      font-size: 1.35rem;
+      font-weight: 800;
+      color: var(--primary);
+      letter-spacing: 0.3px;
+      line-height: 1.1;
+    }
+
+    .brand-title span {
+      color: var(--accent-gold);
+    }
+
+    .brand-sub {
+      font-size: 0.68rem;
+      text-transform: uppercase;
+      letter-spacing: 1.4px;
+      color: var(--text-muted);
+      font-weight: 700;
+    }
+
+    .nav-menu {
+      display: flex;
+      align-items: center;
+      gap: 1.5rem;
+      list-style: none;
+    }
+
+    .nav-menu > li {
+      position: relative;
+    }
+
+    .nav-menu a {
+      font-size: 0.92rem;
+      font-weight: 600;
+      color: var(--primary);
+      transition: var(--transition);
+    }
+
+    .nav-menu a:hover {
+      color: var(--accent);
+    }
+
+    /* Dropdown */
+    .dropdown-menu {
+      position: absolute;
+      top: 130%;
+      left: 0;
+      background: #ffffff;
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      box-shadow: var(--shadow-md);
+      min-width: 230px;
+      padding: 0.5rem;
+      opacity: 0;
+      visibility: hidden;
+      transform: translateY(8px);
+      transition: var(--transition);
+      list-style: none;
+    }
+
+    .nav-menu > li:hover .dropdown-menu {
+      opacity: 1;
+      visibility: visible;
+      transform: translateY(0);
+    }
+
+    .dropdown-menu li a {
+      display: block;
+      padding: 0.6rem 0.9rem;
+      border-radius: 6px;
+      font-size: 0.88rem;
+    }
+
+    .dropdown-menu li a:hover {
+      background: var(--bg-soft);
+      color: var(--accent);
+    }
+
+    /* City Selector Pill */
+    .city-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.45rem;
+      background: var(--bg-soft);
+      border: 1px solid var(--border);
+      padding: 0.5rem 0.95rem;
+      border-radius: 50px;
+      font-size: 0.85rem;
+      font-weight: 600;
+      color: var(--primary);
+      cursor: pointer;
+      transition: var(--transition);
+    }
+
+    .city-btn:hover {
+      border-color: var(--accent-gold);
+    }
+
+    .btn-cta {
+      background: linear-gradient(135deg, #d97706, #b45309);
+      color: #ffffff !important;
+      padding: 0.65rem 1.35rem;
+      border-radius: 8px;
+      font-weight: 700;
+      font-size: 0.9rem;
+      border: none;
+      cursor: pointer;
+      transition: var(--transition);
+      display: inline-flex;
+      align-items: center;
+      gap: 0.4rem;
+    }
+
+    .btn-cta:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 8px 20px rgba(217, 119, 6, 0.3);
+    }
+
+    .mobile-toggle {
+      display: none;
+      background: none;
+      border: none;
+      font-size: 1.6rem;
+      color: var(--primary);
+      cursor: pointer;
+    }
+
+    /* Hero Slider */
+    .hero {
+      position: relative;
+      background: linear-gradient(110deg, rgba(15, 23, 42, 0.95) 0%, rgba(30, 41, 59, 0.88) 100%),
+                  url('https://images.unsplash.com/photo-1589829545856-d10d557cf95f?auto=format&fit=crop&w=1920&q=80') center/cover no-repeat;
+      color: #ffffff;
+      padding: 5.5rem 1.5rem 6.5rem;
+    }
+
+    .hero-inner {
+      max-width: 1240px;
+      margin: 0 auto;
+      display: grid;
+      grid-template-columns: 1.25fr 0.75fr;
+      gap: 3rem;
+      align-items: center;
+    }
+
+    .hero-pill {
+      display: inline-block;
+      background: rgba(251, 191, 36, 0.15);
+      border: 1px solid rgba(251, 191, 36, 0.45);
+      color: #fbbf24;
+      padding: 0.35rem 1rem;
+      border-radius: 50px;
+      font-size: 0.8rem;
+      font-weight: 700;
+      letter-spacing: 1px;
+      text-transform: uppercase;
+      margin-bottom: 1.15rem;
+    }
+
+    .hero h1 {
+      font-size: clamp(2.2rem, 4.4vw, 3.55rem);
+      line-height: 1.16;
+      margin-bottom: 1.15rem;
+    }
+
+    .hero-sub {
+      font-size: 1.08rem;
+      color: #cbd5e1;
+      max-width: 610px;
+      margin-bottom: 1.75rem;
+    }
+
+    .hero-tags {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.6rem;
+      margin-bottom: 2rem;
+    }
+
+    .hero-tags span {
+      background: rgba(255, 255, 255, 0.08);
+      border: 1px solid rgba(255, 255, 255, 0.14);
+      padding: 0.35rem 0.85rem;
+      border-radius: 6px;
+      font-size: 0.82rem;
+      font-weight: 600;
+      color: #e2e8f0;
+    }
+
+    .hero-actions {
+      display: flex;
+      gap: 1rem;
+      flex-wrap: wrap;
+    }
+
+    .btn-outline-light {
+      border: 1px solid rgba(255, 255, 255, 0.35);
+      color: #ffffff;
+      padding: 0.65rem 1.4rem;
+      border-radius: 8px;
+      font-weight: 600;
+      font-size: 0.9rem;
+      transition: var(--transition);
+    }
+
+    .btn-outline-light:hover {
+      border-color: #fbbf24;
+      color: #fbbf24;
+    }
+
+    /* Hero Quick Lead Box */
+    .hero-box {
+      background: #ffffff;
+      color: var(--text-main);
+      padding: 2rem;
+      border-radius: 14px;
+      box-shadow: 0 25px 50px rgba(0, 0, 0, 0.25);
+      border-top: 4px solid var(--accent-gold);
+    }
+
+    .hero-box h3 {
+      font-size: 1.2rem;
+      color: var(--primary);
+      margin-bottom: 0.35rem;
+    }
+
+    .hero-box p {
+      font-size: 0.85rem;
+      color: var(--text-muted);
+      margin-bottom: 1.25rem;
+    }
+
+    .field {
+      margin-bottom: 0.9rem;
+    }
+
+    .field input,
+    .field select,
+    .field textarea {
+      width: 100%;
+      padding: 0.7rem 0.85rem;
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      font-family: inherit;
+      font-size: 0.9rem;
+      background: var(--bg-soft);
+    }
+
+    .field input:focus,
+    .field select:focus,
+    .field textarea:focus {
+      outline: none;
+      border-color: var(--accent);
+      background: #ffffff;
+    }
+
+    /* Quick 5-Pillar Strip */
+    .pillar-strip {
+      max-width: 1240px;
+      margin: -2.6rem auto 0;
+      padding: 0 1.5rem;
+      position: relative;
+      z-index: 10;
+    }
+
+    .pillar-cards {
+      display: grid;
+      grid-template-columns: repeat(5, 1fr);
+      gap: 1rem;
+    }
+
+    .p-card {
+      background: #ffffff;
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 1.25rem 1rem;
+      text-align: center;
+      box-shadow: var(--shadow-sm);
+      cursor: pointer;
+      transition: var(--transition);
+    }
+
+    .p-card:hover,
+    .p-card.active {
+      border-color: var(--accent-gold);
+      transform: translateY(-4px);
+      box-shadow: var(--shadow-md);
+    }
+
+    .p-card .icon {
+      font-size: 1.65rem;
+      margin-bottom: 0.45rem;
+      display: block;
+    }
+
+    .p-card h4 {
+      font-size: 0.92rem;
+      font-weight: 700;
+      color: var(--primary);
+    }
+
+    /* General Sections */
+    section {
+      padding: 5rem 1.5rem;
+    }
+
+    .container {
+      max-width: 1240px;
+      margin: 0 auto;
+    }
+
+    .sec-head {
+      text-align: center;
+      max-width: 720px;
+      margin: 0 auto 3rem;
+    }
+
+    .sec-tag {
+      color: var(--accent);
+      font-weight: 700;
+      font-size: 0.8rem;
+      text-transform: uppercase;
+      letter-spacing: 1.8px;
+      display: block;
+      margin-bottom: 0.4rem;
+    }
+
+    .sec-head h2 {
+      font-size: clamp(1.85rem, 3.2vw, 2.5rem);
+      color: var(--primary);
+      margin-bottom: 0.75rem;
+    }
+
+    .sec-head p {
+      color: var(--text-muted);
+      font-size: 0.98rem;
+    }
+
+    /* Category Filter Tabs */
+    .filter-tabs {
+      display: flex;
+      justify-content: center;
+      flex-wrap: wrap;
+      gap: 0.65rem;
+      margin-bottom: 2.5rem;
+    }
+
+    .f-tab {
+      padding: 0.6rem 1.35rem;
+      border-radius: 50px;
+      border: 1px solid var(--border);
+      background: #ffffff;
+      font-weight: 600;
+      font-size: 0.88rem;
+      color: var(--primary);
+      cursor: pointer;
+      transition: var(--transition);
+    }
+
+    .f-tab.active,
+    .f-tab:hover {
+      background: var(--primary);
+      color: #ffffff;
+      border-color: var(--primary);
+    }
+
+    /* Service Marketplace Cards (LegalAxis.in Style) */
+    .service-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(285px, 1fr));
+      gap: 1.5rem;
+    }
+
+    .s-card {
+      background: #ffffff;
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 1.6rem;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      transition: var(--transition);
+      box-shadow: var(--shadow-sm);
+    }
+
+    .s-card.hidden {
+      display: none;
+    }
+
+    .s-card:hover {
+      transform: translateY(-5px);
+      box-shadow: var(--shadow-md);
+      border-color: #cbd5e1;
+    }
+
+    .s-cat {
+      display: inline-block;
+      font-size: 0.72rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.8px;
+      color: var(--accent);
+      background: #fef3c7;
+      padding: 0.25rem 0.65rem;
+      border-radius: 4px;
+      margin-bottom: 0.85rem;
+    }
+
+    .s-card h3 {
+      font-size: 1.12rem;
+      font-weight: 700;
+      color: var(--primary);
+      margin-bottom: 0.6rem;
+    }
+
+    .s-card p {
+      font-size: 0.88rem;
+      color: var(--text-muted);
+      margin-bottom: 1.25rem;
+      display: -webkit-box;
+      -webkit-line-clamp: 3;
+      -webkit-box-orient: vertical;
+      overflow: hidden;
+    }
+
+    .s-meta {
+      border-top: 1px solid var(--border);
+      padding-top: 0.9rem;
+      margin-bottom: 1rem;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 0.8rem;
+      color: var(--text-muted);
+    }
+
+    .s-meta strong {
+      color: var(--primary);
+      display: block;
+      font-size: 0.85rem;
+    }
+
+    .s-rating {
+      color: #15803d;
+      font-weight: 700;
+      background: #dcfce7;
+      padding: 0.2rem 0.55rem;
+      border-radius: 4px;
+    }
+
+    .s-btn {
+      width: 100%;
+      padding: 0.68rem;
+      background: var(--primary);
+      color: #ffffff;
+      border: none;
+      border-radius: 8px;
+      font-weight: 600;
+      font-size: 0.88rem;
+      cursor: pointer;
+      transition: var(--transition);
+    }
+
+    .s-btn:hover {
+      background: var(--accent);
+    }
+
+    /* Why Choose Us */
+    .bg-soft {
+      background: var(--bg-soft);
+    }
+
+    .why-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      gap: 1.5rem;
+    }
+
+    .why-card {
+      background: #ffffff;
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 1.75rem;
+      transition: var(--transition);
+    }
+
+    .why-card:hover {
+      border-color: var(--accent-gold);
+      transform: translateY(-3px);
+    }
+
+    .why-icon {
+      width: 46px;
+      height: 46px;
+      border-radius: 10px;
+      background: #fef3c7;
+      color: var(--accent);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.35rem;
+      margin-bottom: 1rem;
+    }
+
+    .why-card h3 {
+      font-size: 1.08rem;
+      margin-bottom: 0.45rem;
+      color: var(--primary);
+    }
+
+    .why-card p {
+      font-size: 0.88rem;
+      color: var(--text-muted);
+    }
+
+    /* Testimonials */
+    .testi-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      gap: 1.5rem;
+    }
+
+    .testi-card {
+      background: #ffffff;
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 1.75rem;
+      box-shadow: var(--shadow-sm);
+    }
+
+    .stars {
+      color: #f59e0b;
+      font-size: 0.95rem;
+      margin-bottom: 0.75rem;
+    }
+
+    .testi-card p {
+      font-size: 0.9rem;
+      color: var(--text-muted);
+      font-style: italic;
+      margin-bottom: 1.25rem;
+    }
+
+    .testi-author strong {
+      display: block;
+      color: var(--primary);
+      font-size: 0.95rem;
+    }
+
+    .testi-author span {
+      font-size: 0.8rem;
+      color: var(--accent);
+      font-weight: 600;
+    }
+
+    /* Footer */
+    footer {
+      background: var(--primary);
+      color: #cbd5e1;
+      padding: 4rem 1.5rem 1.5rem;
+    }
+
+    .footer-grid {
+      max-width: 1240px;
+      margin: 0 auto;
+      display: grid;
+      grid-template-columns: 1.4fr 1fr 1fr 1.3fr;
+      gap: 2.5rem;
+      padding-bottom: 2.5rem;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+    }
+
+    .footer-col h4 {
+      color: #ffffff;
+      font-size: 1rem;
+      margin-bottom: 1rem;
+      font-weight: 700;
+    }
+
+    .footer-col p,
+    .footer-col li {
+      font-size: 0.88rem;
+      color: #94a3b8;
+      margin-bottom: 0.55rem;
+      list-style: none;
+    }
+
+    .footer-col a:hover {
+      color: #fbbf24;
+    }
+
+    .badges-row {
+      display: flex;
+      gap: 0.6rem;
+      margin-top: 1rem;
+      flex-wrap: wrap;
+    }
+
+    .gov-badge {
+      background: rgba(255, 255, 255, 0.08);
+      border: 1px solid rgba(255, 255, 255, 0.15);
+      padding: 0.35rem 0.75rem;
+      border-radius: 6px;
+      font-size: 0.75rem;
+      font-weight: 700;
+      color: #e2e8f0;
+    }
+
+    .footer-bottom {
+      max-width: 1240px;
+      margin: 1.5rem auto 0;
+      text-align: center;
+      font-size: 0.8rem;
+      color: #64748b;
+    }
+
+    /* Modals (City & Consultation) */
+    .modal-wrap {
+      position: fixed;
+      inset: 0;
+      background: rgba(15, 23, 42, 0.75);
+      backdrop-filter: blur(4px);
+      z-index: 3000;
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 1rem;
+    }
+
+    .modal-wrap.open {
+      display: flex;
+    }
+
+    .modal-panel {
+      background: #ffffff;
+      border-radius: 14px;
+      max-width: 500px;
+      width: 100%;
+      padding: 2rem;
+      position: relative;
+      box-shadow: 0 25px 50px rgba(0, 0, 0, 0.25);
+    }
+
+    .modal-close {
+      position: absolute;
+      top: 1rem;
+      right: 1.1rem;
+      background: none;
+      border: none;
+      font-size: 1.4rem;
+      cursor: pointer;
+      color: var(--text-muted);
+    }
+
+    .city-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 0.75rem;
+      margin-top: 1.25rem;
+    }
+
+    .city-option {
+      padding: 0.75rem 0.5rem;
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      text-align: center;
+      font-size: 0.85rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: var(--transition);
+    }
+
+    .city-option:hover {
+      border-color: var(--accent);
+      background: #fef3c7;
+    }
+
+    @media (max-width: 960px) {
+      .hero-inner,
+      .footer-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .pillar-cards {
+        grid-template-columns: repeat(2, 1fr);
+      }
+
+      .nav-menu {
+        display: none;
+        flex-direction: column;
+        position: absolute;
+        top: 100%;
+        left: 0;
+        width: 100%;
+        background: #ffffff;
+        padding: 1.5rem;
+        border-bottom: 1px solid var(--border);
+        align-items: flex-start;
+      }
+
+      .nav-menu.open {
+        display: flex;
+      }
+
+      .mobile-toggle {
+        display: block;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Bar Council Disclaimer Pop-up -->
+  <div class="bci-overlay" id="bciModal">
+    <div class="bci-box">
+      <h3>Disclaimer & User Confirmation</h3>
+      <p>As per the rules of the Bar Council of India, advocates and law firms are not permitted to solicit work or advertise in any form.</p>
+      <p>By clicking <strong>"I Agree & Enter"</strong>, you acknowledge that you are seeking information about <strong>LAWAXIS & Co.</strong> of your own accord and that there has been no solicitation, invitation, or inducement of any sort whatsoever from the firm or any of its members.</p>
+      <button class="btn-cta" id="bciAcceptBtn">I Agree & Enter</button>
+    </div>
+  </div>
+
+  <!-- Top Info Strip -->
+  <div class="topbar">
+    <div class="topbar-inner">
+      <span><strong>LAWAXIS & Co.</strong> — Legal, Valuation, Taxation & Corporate Compliance</span>
+      <div class="topbar-links">
+        <span>Adv. DigVijay Singh | Rohini, New Delhi</span>
+        <span>&#9993; info@lawaxis.co.in</span>
+      </div>
+    </div>
+  </div>
+
+  <!-- Navigation Header -->
+  <header>
+    <div class="nav-wrap">
+      <a href="#" class="brand">
+        <div class="brand-icon">L</div>
+        <div class="brand-text">
+          <span class="brand-title">LAW<span>AXIS</span></span>
+          <span class="brand-sub">& Co. • Legal & Corporate</span>
+        </div>
+      </a>
+
+      <ul class="nav-menu" id="navMenu">
+        <li>
+          <a href="#services">Services &#9662;</a>
+          <ul class="dropdown-menu">
+            <li><a href="#services" data-jump="legal">Legal Services</a></li>
+            <li><a href="#services" data-jump="valuation">Valuation</a></li>
+            <li><a href="#services" data-jump="policies">Corporate & Gov Policies</a></li>
+            <li><a href="#services" data-jump="compliance">Government Compliances</a></li>
+            <li><a href="#services" data-jump="taxation">Taxation & Advisory</a></li>
+          </ul>
+        </li>
+        <li><a href="#why-us">Why Choose Us</a></li>
+        <li><a href="#testimonials">Testimonials</a></li>
+        <li><a href="#contact">Contact</a></li>
+        <li>
+          <button class="city-btn" id="openCityBtn">&#128205; <span id="selectedCity">New Delhi</span></button>
+        </li>
+        <li>
+          <button class="btn-cta" onclick="openConsultModal('General Legal & Compliance Consultation')">Consult Now</button>
+        </li>
+      </ul>
+
+      <button class="mobile-toggle" id="mobileToggle">&#9776;</button>
+    </div>
+  </header>
+
+  <!-- Hero Section -->
+  <section class="hero">
+    <div class="hero-inner">
+      <div>
+        <span class="hero-pill">LawAxis & Co. — Make Compliance Easy</span>
+        <h1>Trusted Legal, Taxation & Corporate Compliance Solutions.</h1>
+        <p class="hero-sub">From High Court & NCLT litigation to ROC filings, GST compliance, and registered asset valuation—get end-to-end advisory from experienced Advocates, CAs, and Company Secretaries.</p>
+        <div class="hero-tags">
+          <span>&#9878; Legal Services</span>
+          <span>&#128200; Taxation</span>
+          <span>&#127970; Valuation</span>
+          <span>&#128220; Gov Compliances</span>
+          <span>&#128274; Corporate Policies</span>
+        </div>
+        <div class="hero-actions">
+          <button class="btn-cta" onclick="openConsultModal('Priority Case Consultation')">Book a Consultation</button>
+          <a href="#services" class="btn-outline-light">Explore All Services</a>
+        </div>
+      </div>
+
+      <!-- Quick Inquiry Card -->
+      <div class="hero-box">
+        <h3>Request a Callback</h3>
+        <p>Connect with our legal & compliance desk in <strong id="heroCityLabel">New Delhi</strong>.</p>
+        <form id="heroLeadForm">
+          <div class="field">
+            <input type="text" id="hName" placeholder="Your Full Name *" required />
+          </div>
+          <div class="field">
+            <input type="tel" id="hPhone" placeholder="Mobile / WhatsApp Number *" required />
+          </div>
+          <div class="field">
+            <select id="hCategory">
+              <option value="Legal Services">Legal Services (Civil / Criminal / Cheque Bounce)</option>
+              <option value="Government Compliances">Government Compliance (ROC / GST / TDS / PF)</option>
+              <option value="Taxation">Taxation & TEV Study</option>
+              <option value="Valuation">Property / Share / Machinery Valuation</option>
+              <option value="Corporate Policies">Corporate & Industrial Policies</option>
+            </select>
+          </div>
+          <button type="submit" class="btn-cta" style="width: 100%; justify-content: center;">Get Expert Callback</button>
+          <p id="hStatus" style="margin-top: 0.65rem; font-size: 0.82rem; font-weight: 600;"></p>
+        </form>
+      </div>
+    </div>
+  </section>
+
+  <!-- 5-Pillar Floating Strip -->
+  <div class="pillar-strip">
+    <div class="pillar-cards">
+      <div class="p-card active" data-filter="legal" onclick="filterFromStrip('legal', this)">
+        <span class="icon">&#9878;</span>
+        <h4>Legal Services</h4>
+      </div>
+      <div class="p-card" data-filter="valuation" onclick="filterFromStrip('valuation', this)">
+        <span class="icon">&#127970;</span>
+        <h4>Valuation</h4>
+      </div>
+      <div class="p-card" data-filter="policies" onclick="filterFromStrip('policies', this)">
+        <span class="icon">&#128203;</span>
+        <h4>Policies</h4>
+      </div>
+      <div class="p-card" data-filter="compliance" onclick="filterFromStrip('compliance', this)">
+        <span class="icon">&#127963;</span>
+        <h4>Gov Compliances</h4>
+      </div>
+      <div class="p-card" data-filter="taxation" onclick="filterFromStrip('taxation', this)">
+        <span class="icon">&#128202;</span>
+        <h4>Taxation</h4>
+      </div>
+    </div>
+  </div>
+
+  <!-- Services Marketplace Section -->
+  <section id="services">
+    <div class="container">
+      <div class="sec-head">
+        <span class="sec-tag">Comprehensive Practice Verticals</span>
+        <h2>Our Legal & Corporate Services</h2>
+        <p>Select a category below to explore specialized legal, statutory, valuation, and taxation solutions tailored for individuals and businesses.</p>
+      </div>
+
+      <div class="filter-tabs">
+        <button class="f-tab active" data-cat="all">All Services (20)</button>
+        <button class="f-tab" data-cat="legal">Legal Services</button>
+        <button class="f-tab" data-cat="valuation">Valuation</button>
+        <button class="f-tab" data-cat="policies">Policies</button>
+        <button class="f-tab" data-cat="compliance">Government Compliances</button>
+        <button class="f-tab" data-cat="taxation">Taxation</button>
+      </div>
+
+      <div class="service-grid" id="serviceGrid">
+        <!-- Legal Services -->
+        <div class="s-card" data-cat="legal">
+          <div>
+            <span class="s-cat">Legal Services</span>
+            <h3>Divorce by Mutual Consent</h3>
+            <p>End-to-end family court representation and petition drafting under BNS/BNSS & Hindu Marriage Act for smooth mutual separation.</p>
+          </div>
+          <div>
+            <div class="s-meta">
+              <div><strong>Experienced Advocates</strong><span>Family Law Desk</span></div>
+              <span class="s-rating">&#9733; 4.9 (157)</span>
+            </div>
+            <button class="s-btn" onclick="openConsultModal('Divorce by Mutual Consent')">Consult Now</button>
+          </div>
+        </div>
+
+        <div class="s-card" data-cat="legal">
+          <div>
+            <span class="s-cat">Legal Services</span>
+            <h3>Cheque Bounce Cases (Sec 138)</h3>
+            <p>Legal demand notices, criminal complaint filing under Section 138 NI Act, and representation for dishonoured cheques.</p>
+          </div>
+          <div>
+            <div class="s-meta">
+              <div><strong>Litigation Specialists</strong><span>NI Act & Banking</span></div>
+              <span class="s-rating">&#9733; 4.9 (154)</span>
+            </div>
+            <button class="s-btn" onclick="openConsultModal('Cheque Bounce Cases (Sec 138)')">Consult Now</button>
+          </div>
+        </div>
+
+        <div class="s-card" data-cat="legal">
+          <div>
+            <span class="s-cat">Legal Services</span>
+            <h3>Registration of Sale Deed</h3>
+            <p>Complete property title verification, sale deed drafting, stamp duty calculation, and Sub-Registrar registration support.</p>
+          </div>
+          <div>
+            <div class="s-meta">
+              <div><strong>Property Lawyers</strong><span>Registration Act</span></div>
+              <span class="s-rating">&#9733; 4.8 (155)</span>
+            </div>
+            <button class="s-btn" onclick="openConsultModal('Registration of Sale Deed')">Consult Now</button>
+          </div>
+        </div>
+
+        <div class="s-card" data-cat="legal">
+          <div>
+            <span class="s-cat">Legal Services</span>
+            <h3>Recovery of Money & Debt</h3>
+            <p>Summary suits, commercial recovery notices, NCLT insolvency petitions, and bank NPA settlement advisory.</p>
+          </div>
+          <div>
+            <div class="s-meta">
+              <div><strong>Commercial Litigators</strong><span>Civil & NCLT</span></div>
+              <span class="s-rating">&#9733; 4.9 (151)</span>
+            </div>
+            <button class="s-btn" onclick="openConsultModal('Recovery of Money & Debt')">Consult Now</button>
+          </div>
+        </div>
+
+        <!-- Valuation -->
+        <div class="s-card" data-cat="valuation">
+          <div>
+            <span class="s-cat">Valuation</span>
+            <h3>Property Valuation</h3>
+            <p>Fair market value assessment of residential and commercial real estate by Government-approved registered valuers.</p>
+          </div>
+          <div>
+            <div class="s-meta">
+              <div><strong>Registered Valuers</strong><span>IBBI / Gov Approved</span></div>
+              <span class="s-rating">&#9733; 4.9 (157)</span>
+            </div>
+            <button class="s-btn" onclick="openConsultModal('Property Valuation')">Consult Now</button>
+          </div>
+        </div>
+
+        <div class="s-card" data-cat="valuation">
+          <div>
+            <span class="s-cat">Valuation</span>
+            <h3>Commercial Property Returns</h3>
+            <p>Statutory disclosure, rental yield assessment, and capital valuation reports for commercial immovable assets.</p>
+          </div>
+          <div>
+            <div class="s-meta">
+              <div><strong>Asset Appraisers</strong><span>Commercial Real Estate</span></div>
+              <span class="s-rating">&#9733; 4.8 (155)</span>
+            </div>
+            <button class="s-btn" onclick="openConsultModal('Commercial Property Returns & Valuation')">Consult Now</button>
+          </div>
+        </div>
+
+        <div class="s-card" data-cat="valuation">
+          <div>
+            <span class="s-cat">Valuation</span>
+            <h3>Plant & Machinery Valuation</h3>
+            <p>Technical and realizable valuation of industrial machinery, factory installations, and equipment for banking & insurance.</p>
+          </div>
+          <div>
+            <div class="s-meta">
+              <div><strong>Technical Valuers</strong><span>Industrial Assets</span></div>
+              <span class="s-rating">&#9733; 4.9 (155)</span>
+            </div>
+            <button class="s-btn" onclick="openConsultModal('Valuation of Plant and Machinery')">Consult Now</button>
+          </div>
+        </div>
+
+        <div class="s-card" data-cat="valuation">
+          <div>
+            <span class="s-cat">Valuation</span>
+            <h3>Valuation of Shares & Equity</h3>
+            <p>DCF and NAV valuation of listed/unlisted company shares for FEMA, Income Tax, startups, and M&A compliance.</p>
+          </div>
+          <div>
+            <div class="s-meta">
+              <div><strong>Securities Valuers</strong><span>Companies Act & FEMA</span></div>
+              <span class="s-rating">&#9733; 4.9 (153)</span>
+            </div>
+            <button class="s-btn" onclick="openConsultModal('Valuation of Shares & Equity')">Consult Now</button>
+          </div>
+        </div>
+
+        <!-- Policies -->
+        <div class="s-card" data-cat="policies">
+          <div>
+            <span class="s-cat">Policies</span>
+            <h3>Corporate Policies & Governance</h3>
+            <p>Custom HR handbooks, POSH policies, NDAs, data privacy policies, and internal corporate governance frameworks.</p>
+          </div>
+          <div>
+            <div class="s-meta">
+              <div><strong>Corporate Advisors</strong><span>Governance & HR</span></div>
+              <span class="s-rating">&#9733; 4.9 (157)</span>
+            </div>
+            <button class="s-btn" onclick="openConsultModal('Corporate Policies & Governance')">Consult Now</button>
+          </div>
+        </div>
+
+        <div class="s-card" data-cat="policies">
+          <div>
+            <span class="s-cat">Policies</span>
+            <h3>Industrial Policies & Subsidies</h3>
+            <p>Advisory on central and state industrial promotion schemes, MSME incentives, and regulatory clearances.</p>
+          </div>
+          <div>
+            <div class="s-meta">
+              <div><strong>Policy Consultants</strong><span>Industrial & MSME</span></div>
+              <span class="s-rating">&#9733; 4.8 (158)</span>
+            </div>
+            <button class="s-btn" onclick="openConsultModal('Industrial Policies & Subsidies')">Consult Now</button>
+          </div>
+        </div>
+
+        <div class="s-card" data-cat="policies">
+          <div>
+            <span class="s-cat">Policies</span>
+            <h3>Reservation & Roster Policy</h3>
+            <p>Compliance advisory for statutory institutions, PSUs, and educational bodies on constitutional roster rules.</p>
+          </div>
+          <div>
+            <div class="s-meta">
+              <div><strong>Statutory Experts</strong><span>Institutional Advisory</span></div>
+              <span class="s-rating">&#9733; 4.8 (158)</span>
+            </div>
+            <button class="s-btn" onclick="openConsultModal('Reservation & Roster Policy')">Consult Now</button>
+          </div>
+        </div>
+
+        <div class="s-card" data-cat="policies">
+          <div>
+            <span class="s-cat">Policies</span>
+            <h3>Purchase & GeM Preference Policy</h3>
+            <p>Public procurement compliance, Make in India local content certification, and MSE tender preference advisory.</p>
+          </div>
+          <div>
+            <div class="s-meta">
+              <div><strong>Procurement Desk</strong><span>Public Tenders</span></div>
+              <span class="s-rating">&#9733; 4.9 (158)</span>
+            </div>
+            <button class="s-btn" onclick="openConsultModal('Purchase & Price Preference Policy')">Consult Now</button>
+          </div>
+        </div>
+
+        <!-- Government Compliances -->
+        <div class="s-card" data-cat="compliance">
+          <div>
+            <span class="s-cat">Gov Compliances</span>
+            <h3>ROC & MCA Annual Compliance</h3>
+            <p>Company/LLP incorporation, AOC-4, MGT-7 filings, director KYC, share allotment, and secretarial maintenance.</p>
+          </div>
+          <div>
+            <div class="s-meta">
+              <div><strong>Company Secretaries</strong><span>MCA / ROC Desk</span></div>
+              <span class="s-rating">&#9733; 4.9 (152)</span>
+            </div>
+            <button class="s-btn" onclick="openConsultModal('ROC & MCA Annual Compliance')">Consult Now</button>
+          </div>
+        </div>
+
+        <div class="s-card" data-cat="compliance">
+          <div>
+            <span class="s-cat">Gov Compliances</span>
+            <h3>GST Registration & Filings</h3>
+            <p>New GST registration, monthly/quarterly GSTR-1 & 3B filings, LUT, annual reconciliation, and notice replies.</p>
+          </div>
+          <div>
+            <div class="s-meta">
+              <div><strong>GST Practitioners</strong><span>Indirect Tax</span></div>
+              <span class="s-rating">&#9733; 4.9 (152)</span>
+            </div>
+            <button class="s-btn" onclick="openConsultModal('GST Registration & Filings')">Consult Now</button>
+          </div>
+        </div>
+
+        <div class="s-card" data-cat="compliance">
+          <div>
+            <span class="s-cat">Gov Compliances</span>
+            <h3>TDS Return & Compliance</h3>
+            <p>TAN registration, quarterly TDS/TCS return filing (24Q, 26Q), Form 16/16A generation, and default resolution.</p>
+          </div>
+          <div>
+            <div class="s-meta">
+              <div><strong>Tax Compliance Team</strong><span>TRACES & Income Tax</span></div>
+              <span class="s-rating">&#9733; 4.8 (151)</span>
+            </div>
+            <button class="s-btn" onclick="openConsultModal('TDS Return & Compliance')">Consult Now</button>
+          </div>
+        </div>
+
+        <div class="s-card" data-cat="compliance">
+          <div>
+            <span class="s-cat">Gov Compliances</span>
+            <h3>PF & ESI Employer Compliance</h3>
+            <p>EPFO & ESIC registration, monthly ECR challan generation, employee onboarding, and labour law audits.</p>
+          </div>
+          <div>
+            <div class="s-meta">
+              <div><strong>Labour Law Desk</strong><span>EPFO & ESIC</span></div>
+              <span class="s-rating">&#9733; 4.9 (149)</span>
+            </div>
+            <button class="s-btn" onclick="openConsultModal('PF & ESI Employer Compliance')">Consult Now</button>
+          </div>
+        </div>
+
+        <!-- Taxation -->
+        <div class="s-card" data-cat="taxation">
+          <div>
+            <span class="s-cat">Taxation</span>
+            <h3>TEV (Techno-Economic Viability) Study</h3>
+            <p>Comprehensive financial and technical project viability reports for bank project finance and debt restructuring.</p>
+          </div>
+          <div>
+            <div class="s-meta">
+              <div><strong>Chartered Accountants</strong><span>Project Finance</span></div>
+              <span class="s-rating">&#9733; 4.9 (157)</span>
+            </div>
+            <button class="s-btn" onclick="openConsultModal('TEV (Techno-Economic Viability) Study')">Consult Now</button>
+          </div>
+        </div>
+
+        <div class="s-card" data-cat="taxation">
+          <div>
+            <span class="s-cat">Taxation</span>
+            <h3>Income Tax & Slab Planning</h3>
+            <p>ITR filing for individuals, firms, and corporates with legitimate tax-saving restructuring and assessment support.</p>
+          </div>
+          <div>
+            <div class="s-meta">
+              <div><strong>Direct Tax Advisors</strong><span>ITR & Assessments</span></div>
+              <span class="s-rating">&#9733; 4.9 (152)</span>
+            </div>
+            <button class="s-btn" onclick="openConsultModal('Income Tax & Slab Planning')">Consult Now</button>
+          </div>
+        </div>
+
+        <div class="s-card" data-cat="taxation">
+          <div>
+            <span class="s-cat">Taxation</span>
+            <h3>Corporate Tax & Audit</h3>
+            <p>Statutory tax audits under Section 44AB, MAT/AMT computation, and corporate tax compliance management.</p>
+          </div>
+          <div>
+            <div class="s-meta">
+              <div><strong>Audit & Assurance</strong><span>Corporate Taxation</span></div>
+              <span class="s-rating">&#9733; 4.8 (153)</span>
+            </div>
+            <button class="s-btn" onclick="openConsultModal('Corporate Tax & Statutory Audit')">Consult Now</button>
+          </div>
+        </div>
+
+        <div class="s-card" data-cat="taxation">
+          <div>
+            <span class="s-cat">Taxation</span>
+            <h3>Tax Appeals & Notice Replies</h3>
+            <p>Drafting replies to Income Tax (Sec 148/143) and GST show-cause notices, and representation before CIT(A) & ITAT.</p>
+          </div>
+          <div>
+            <div class="s-meta">
+              <div><strong>Tax Litigators</strong><span>Appellate Tribunal</span></div>
+              <span class="s-rating">&#9733; 4.9 (152)</span>
+            </div>
+            <button class="s-btn" onclick="openConsultModal('Tax Appeals & Notice Replies')">Consult Now</button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Why Choose Us -->
+  <section id="why-us" class="bg-soft">
+    <div class="container">
+      <div class="sec-head">
+        <span class="sec-tag">The LawAxis Advantage</span>
+        <h2>Why Choose LawAxis & Co.?</h2>
+        <p>A unified team of Advocates, Chartered Accountants, Company Secretaries, and Registered Valuers under one roof.</p>
+      </div>
+
+      <div class="why-grid">
+        <div class="why-card">
+          <div class="why-icon">&#128176;</div>
+          <h3>Transparent & Fixed Scope</h3>
+          <p>Clear milestone-based engagement with zero hidden charges across legal, tax, and compliance assignments.</p>
+        </div>
+        <div class="why-card">
+          <div class="why-icon">&#128101;</div>
+          <h3>Dedicated Case Manager</h3>
+          <p>Single point of contact to track court dates, ROC filings, and documentation throughout your matter lifecycle.</p>
+        </div>
+        <div class="why-card">
+          <div class="why-icon">&#9878;</div>
+          <h3>Expert Advocates</h3>
+          <p>Seasoned courtroom representation across District Courts, Delhi High Court, NCLT, and Arbitration tribunals.</p>
+        </div>
+        <div class="why-card">
+          <div class="why-icon">&#128202;</div>
+          <h3>Chartered Accountants</h3>
+          <p>Reliable tax planning, statutory audits, TEV studies, and financial compliance management.</p>
+        </div>
+        <div class="why-card">
+          <div class="why-icon">&#127970;</div>
+          <h3>Registered Valuers</h3>
+          <p>Accurate, statutory-compliant valuation reports for property, shares, and plant & machinery.</p>
+        </div>
+        <div class="why-card">
+          <div class="why-icon">&#128220;</div>
+          <h3>Company Secretaries</h3>
+          <p>Complete MCA/ROC corporate governance, board resolutions, and secretarial compliance support.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Testimonials -->
+  <section id="testimonials">
+    <div class="container">
+      <div class="sec-head">
+        <span class="sec-tag">Client Experiences</span>
+        <h2>What Our Clients Say</h2>
+        <p>Trusted by business owners, startups, and corporate enterprises across Delhi NCR and India.</p>
+      </div>
+
+      <div class="testi-grid">
+        <div class="testi-card">
+          <div class="stars">&#9733;&#9733;&#9733;&#9733;&#9733;</div>
+          <p>"LawAxis & Co. has been instrumental in handling our corporate compliance and commercial agreements. Their team of advocates and CAs delivers practical, timely solutions."</p>
+          <div class="testi-author">
+            <strong>Ajeet Verma</strong>
+            <span>Business Owner, New Delhi</span>
+          </div>
+        </div>
+
+        <div class="testi-card">
+          <div class="stars">&#9733;&#9733;&#9733;&#9733;&#9733;</div>
+          <p>"Their deep understanding of ROC and GST compliance helped our company streamline statutory filings without a single missed deadline. Highly professional team."</p>
+          <div class="testi-author">
+            <strong>Richa Sharma</strong>
+            <span>Director, SME Enterprise</span>
+          </div>
+        </div>
+
+        <div class="testi-card">
+          <div class="stars">&#9733;&#9733;&#9733;&#9733;&#9733;</div>
+          <p>"We approached LawAxis for commercial recovery and cheque bounce proceedings. Adv. DigVijay Singh and his team handled the matter with complete clarity and dedication."</p>
+          <div class="testi-author">
+            <strong>Raman Malhotra</strong>
+            <span>Managing Partner</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Footer -->
+  <footer id="contact">
+    <div class="footer-grid">
+      <div class="footer-col">
+        <h4 style="font-family: 'Playfair Display', serif; font-size: 1.35rem;">LAWAXIS & Co.</h4>
+        <p>Integrated Legal, Valuation, Taxation, and Corporate Compliance Advisory led by <strong>Adv. DigVijay Singh</strong>.</p>
+        <div class="badges-row">
+          <span class="gov-badge">MAKE IN INDIA</span>
+          <span class="gov-badge">DIGITAL INDIA</span>
+          <span class="gov-badge">SSL SECURED</span>
+        </div>
+      </div>
+
+      <div class="footer-col">
+        <h4>Quick Links</h4>
+        <ul>
+          <li><a href="#">Home</a></li>
+          <li><a href="#services">All Services</a></li>
+          <li><a href="#why-us">Why Choose Us</a></li>
+          <li><a href="#testimonials">Client Testimonials</a></li>
+          <li><a href="javascript:void(0)" onclick="openConsultModal('General Inquiry')">Book Consultation</a></li>
+        </ul>
+      </div>
+
+      <div class="footer-col">
+        <h4>Practice Verticals</h4>
+        <ul>
+          <li><a href="#services">Legal Services</a></li>
+          <li><a href="#services">Asset & Share Valuation</a></li>
+          <li><a href="#services">Corporate Policies</a></li>
+          <li><a href="#services">ROC, GST & PF Compliances</a></li>
+          <li><a href="#services">Direct & Indirect Taxation</a></li>
+        </ul>
+      </div>
+
+      <div class="footer-col">
+        <h4>Contact Office</h4>
+        <p><strong>LAWAXIS & Co.</strong><br />A-4/113, Pocket 4, Sector 17,<br />Rohini, New Delhi - 110089</p>
+        <p>&#9993; info@lawaxis.co.in<br />&#128337; Mon – Sat: 10:00 AM – 7:00 PM</p>
+      </div>
+    </div>
+
+    <div class="footer-bottom">
+      <p style="margin-bottom: 0.5rem;"><strong>Disclaimer:</strong> Information on this website is solely for informational purposes and does not constitute solicitation or advertisement under Bar Council of India rules.</p>
+      <p>&copy; <span id="yr"></span> LAWAXIS & Co. All Rights Reserved.</p>
+    </div>
+  </footer>
+
+  <!-- City Selector Modal -->
+  <div class="modal-wrap" id="cityModal">
+    <div class="modal-panel">
+      <button class="modal-close" onclick="closeModal('cityModal')">&times;</button>
+      <h3 class="serif" style="font-size: 1.35rem; color: var(--primary);">Select Your City</h3>
+      <p style="font-size: 0.88rem; color: var(--text-muted);">Choose your location for jurisdiction-specific legal & compliance support.</p>
+      <div class="city-grid">
+        <div class="city-option" onclick="selectCity('New Delhi')">New Delhi</div>
+        <div class="city-option" onclick="selectCity('Gurugram')">Gurugram</div>
+        <div class="city-option" onclick="selectCity('Noida')">Noida</div>
+        <div class="city-option" onclick="selectCity('Mumbai')">Mumbai</div>
+        <div class="city-option" onclick="selectCity('Bangalore')">Bangalore</div>
+        <div class="city-option" onclick="selectCity('Pune')">Pune</div>
+        <div class="city-option" onclick="selectCity('Chennai')">Chennai</div>
+        <div class="city-option" onclick="selectCity('Hyderabad')">Hyderabad</div>
+        <div class="city-option" onclick="selectCity('Kolkata')">Kolkata</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Consultation Modal -->
+  <div class="modal-wrap" id="consultModal">
+    <div class="modal-panel">
+      <button class="modal-close" onclick="closeModal('consultModal')">&times;</button>
+      <span class="sec-tag" style="margin-bottom: 0.25rem;">Confidential Inquiry</span>
+      <h3 class="serif" style="font-size: 1.4rem; color: var(--primary); margin-bottom: 0.35rem;">Consult Our Expert Desk</h3>
+      <p style="font-size: 0.86rem; color: var(--text-muted); margin-bottom: 1.15rem;">Fill in your details and our team will contact you shortly.</p>
+      <form id="modalConsultForm">
+        <div class="field">
+          <input type="text" id="mService" readonly style="font-weight: 700; color: var(--primary); background: #fef3c7;" />
+        </div>
+        <div class="field">
+          <input type="text" id="mName" placeholder="Your Full Name *" required />
+        </div>
+        <div class="field">
+          <input type="tel" id="mPhone" placeholder="Phone / WhatsApp Number *" required />
+        </div>
+        <div class="field">
+          <input type="email" id="mEmail" placeholder="Email Address (Optional)" />
+        </div>
+        <div class="field">
+          <textarea id="mNotes" rows="3" placeholder="Briefly describe your requirement..."></textarea>
+        </div>
+        <button type="submit" class="btn-cta" style="width: 100%; justify-content: center;">Submit Request</button>
+        <p id="mStatus" style="margin-top: 0.7rem; font-size: 0.85rem; font-weight: 600;"></p>
+      </form>
+    </div>
+  </div>
+
+  <script>
+    document.getElementById('yr').textContent = new Date().getFullYear();
+
+    // BCI Disclaimer
+    const bciModal = document.getElementById('bciModal');
+    if (sessionStorage.getItem('lawaxis_bci_ok') === '1') {
+      bciModal.classList.add('hidden');
+    }
+    document.getElementById('bciAcceptBtn').addEventListener('click', () => {
+      sessionStorage.setItem('lawaxis_bci_ok', '1');
+      bciModal.classList.add('hidden');
+    });
+
+    // Mobile Nav
+    const mobileToggle = document.getElementById('mobileToggle');
+    const navMenu = document.getElementById('navMenu');
+    mobileToggle.addEventListener('click', () => navMenu.classList.toggle('open'));
+
+    // City Selector
+    document.getElementById('openCityBtn').addEventListener('click', () => {
+      document.getElementById('cityModal').classList.add('open');
+    });
+
+    function selectCity(city) {
+      document.getElementById('selectedCity').textContent = city;
+      document.getElementById('heroCityLabel').textContent = city;
+      closeModal('cityModal');
+    }
+
+    // Modals
+    function openConsultModal(serviceName) {
+      const city = document.getElementById('selectedCity').textContent;
+      document.getElementById('mService').value = `${serviceName} (${city})`;
+      document.getElementById('mStatus').textContent = '';
+      document.getElementById('consultModal').classList.add('open');
+    }
+
+    function closeModal(id) {
+      document.getElementById(id).classList.remove('open');
+    }
+
+    // Category Filtering
+    const filterTabs = document.querySelectorAll('.f-tab');
+    const serviceCards = document.querySelectorAll('.s-card');
+
+    function applyFilter(category) {
+      filterTabs.forEach(t => {
+        t.classList.toggle('active', t.getAttribute('data-cat') === category);
+      });
+      serviceCards.forEach(card => {
+        if (category === 'all' || card.getAttribute('data-cat') === category) {
+          card.classList.remove('hidden');
+        } else {
+          card.classList.add('hidden');
+        }
+      });
+    }
+
+    filterTabs.forEach(tab => {
+      tab.addEventListener('click', () => applyFilter(tab.getAttribute('data-cat')));
+    });
+
+    function filterFromStrip(cat, el) {
+      document.querySelectorAll('.p-card').forEach(c => c.classList.remove('active'));
+      el.classList.add('active');
+      applyFilter(cat);
+      document.getElementById('services').scrollIntoView({ behavior: 'smooth' });
+    }
+
+    document.querySelectorAll('[data-jump]').forEach(link => {
+      link.addEventListener('click', () => {
+        applyFilter(link.getAttribute('data-jump'));
+        navMenu.classList.remove('open');
+      });
+    });
+
+    // Form Handlers
+    document.getElementById('heroLeadForm').addEventListener('submit', function(e) {
+      e.preventDefault();
+      const name = document.getElementById('hName').value.trim();
+      const status = document.getElementById('hStatus');
+      status.style.color = '#15803d';
+      status.textContent = `Thank you, ${name}! Our ${document.getElementById('selectedCity').textContent} desk will call you shortly.`;
+      this.reset();
+    });
+
+    document.getElementById('modalConsultForm').addEventListener('submit', function(e) {
+      e.preventDefault();
+      const name = document.getElementById('mName').value.trim();
+      const status = document.getElementById('mStatus');
+      status.style.color = '#15803d';
+      status.textContent = `Thank you, ${name}. Your consultation request has been submitted.`;
+      setTimeout(() => closeModal('consultModal'), 1800);
+      this.reset();
+    });
+  </script>
+</body>
+</html>
