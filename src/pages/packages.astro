@@ -1,0 +1,33 @@
+---
+import MainLayout from '../layouts/MainLayout.astro';
+---
+<MainLayout title="Compliance Packages | LAWAXIS & Co.">
+  <div class="page-banner">
+    <h1>Corporate Retainer Packages</h1>
+    <p>Predictable annual compliance and legal support plans for startups and SMEs</p>
+  </div>
+  <section>
+    <div class="container" style="display: grid; grid-template-columns: repeat(auto-fit, minmax(290px, 1fr)); gap: 2rem;">
+      <div style="border: 1px solid var(--border); border-radius: 8px; padding: 2.25rem;">
+        <h3>Startup Launch Plan</h3>
+        <p style="color: var(--text-muted); margin: 0.75rem 0 1.5rem;">Ideal for new Private Limited / LLP registrations.</p>
+        <ul style="margin-bottom: 2rem; padding-left: 1.2rem; color: var(--text-main);">
+          <li>Company / LLP Incorporation</li>
+          <li>GST & MSME Registration</li>
+          <li>Founder Agreement & NDA</li>
+        </ul>
+        <a href="/contact" class="btn-gold" style="width: 100%; text-align: center;">Enquire Now</a>
+      </div>
+      <div style="border: 2px solid var(--gold); border-radius: 8px; padding: 2.25rem; background: var(--bg-slate);">
+        <h3>Annual Compliance Shield</h3>
+        <p style="color: var(--text-muted); margin: 0.75rem 0 1.5rem;">Complete yearly ROC, GST, and legal review.</p>
+        <ul style="margin-bottom: 2rem; padding-left: 1.2rem; color: var(--text-main);">
+          <li>Annual ROC & Secretarial Filings</li>
+          <li>Monthly GST & TDS Compliance</li>
+          <li>Dedicated Case Manager + Contract Review</li>
+        </ul>
+        <a href="/contact" class="btn-gold" style="width: 100%; text-align: center;">Enquire Now</a>
+      </div>
+    </div>
+  </section>
+</MainLayout>
