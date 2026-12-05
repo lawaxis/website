@@ -1,0 +1,58 @@
+---
+import MainLayout from '../layouts/MainLayout.astro';
+---
+<MainLayout title="Contact & Consultation | LAWAXIS & Co.">
+  <div class="page-banner">
+    <h1>Book a Consultation</h1>
+    <p>Reach out to our legal and corporate advisory desk in New Delhi</p>
+  </div>
+
+  <section>
+    <div class="container" style="display: grid; grid-template-columns: repeat(auto-fit, minmax(320px, 1fr)); gap: 3rem;">
+      <div>
+        <h2 style="color: var(--navy); margin-bottom: 1rem;">Chamber & Office Details</h2>
+        <p style="margin-bottom: 1rem;"><strong>Firm:</strong> LAWAXIS & Co.</p>
+        <p style="margin-bottom: 1rem;"><strong>Principal:</strong> Adv. DigVijay Singh</p>
+        <p style="margin-bottom: 1rem;"><strong>Address:</strong> A-4/113, Pocket 4, Sector 17, Rohini, New Delhi - 110089</p>
+        <p style="margin-bottom: 1rem;"><strong>Email:</strong> info@lawaxis.co.in</p>
+        <p><strong>Hours:</strong> Monday – Saturday (10:00 AM – 7:00 PM)</p>
+      </div>
+
+      <form id="contactForm" style="background: var(--bg-slate); padding: 2rem; border-radius: 8px; border: 1px solid var(--border);">
+        <div style="margin-bottom: 1rem;">
+          <label style="display: block; font-weight: 600; margin-bottom: 0.3rem;">Full Name *</label>
+          <input type="text" required style="width: 100%; padding: 0.7rem; border: 1px solid var(--border); border-radius: 5px;" />
+        </div>
+        <div style="margin-bottom: 1rem;">
+          <label style="display: block; font-weight: 600; margin-bottom: 0.3rem;">Phone / WhatsApp *</label>
+          <input type="tel" required style="width: 100%; padding: 0.7rem; border: 1px solid var(--border); border-radius: 5px;" />
+        </div>
+        <div style="margin-bottom: 1rem;">
+          <label style="display: block; font-weight: 600; margin-bottom: 0.3rem;">Service Required</label>
+          <select style="width: 100%; padding: 0.7rem; border: 1px solid var(--border); border-radius: 5px;">
+            <option>Legal Services & Litigation</option>
+            <option>ROC / MCA / GST Compliance</option>
+            <option>Taxation & Audit</option>
+            <option>Property / Share Valuation</option>
+            <option>Corporate Policies</option>
+          </select>
+        </div>
+        <div style="margin-bottom: 1.25rem;">
+          <label style="display: block; font-weight: 600; margin-bottom: 0.3rem;">Case / Query Summary *</label>
+          <textarea rows="4" required style="width: 100%; padding: 0.7rem; border: 1px solid var(--border); border-radius: 5px;"></textarea>
+        </div>
+        <button type="submit" class="btn-gold" style="width: 100%;">Submit Request</button>
+        <p id="msg" style="margin-top: 1rem; color: #15803d; font-weight: 600;"></p>
+      </form>
+    </div>
+  </section>
+
+  <script>
+    document.getElementById('contactForm')?.addEventListener('submit', (e) => {
+      e.preventDefault();
+      const msg = document.getElementById('msg');
+      if (msg) msg.textContent = "Thank you! Your consultation request has been submitted.";
+      (e.target as HTMLFormElement).reset();
+    });
+  </script>
+</MainLayout>
