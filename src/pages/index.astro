@@ -1,51 +1,119 @@
 ---
 import MainLayout from '../layouts/MainLayout.astro';
 ---
-<MainLayout title="LAWAXIS & Co. | Make Compliance Easy">
-  <section style="background: linear-gradient(115deg, rgba(11,19,43,0.95), rgba(28,37,65,0.9)), url('https://unsplash.com') center/cover; color: white; padding: 6rem 0;">
-    <div class="container">
-      <span style="color: #c59b27; font-weight: 700; letter-spacing: 2px; text-transform: uppercase; font-size: 0.85rem;">Legal • Corporate • Valuation • Taxation</span>
-      <h1 style="font-size: clamp(2.2rem, 4.5vw, 3.6rem); max-width: 780px; margin: 1rem 0 1.25rem; line-height: 1.18;">LAWAXIS — Make Compliance Easy for Your Business.</h1>
-      <p style="color: #cbd5e1; max-width: 620px; font-size: 1.08rem; margin-bottom: 2rem;">Single-window legal representation, ROC/MCA governance, tax advisory, and certified valuations across Delhi NCR and Pan-India.</p>
-      <div style="display: flex; gap: 1rem; flex-wrap: wrap;">
-        <a href="/contact" class="btn-gold">Consult Now</a>
-        <a href="/services" style="border: 1px solid rgba(255,255,255,0.4); padding: 0.65rem 1.4rem; border-radius: 5px; font-weight: 600;">Explore All Services</a>
+<MainLayout title="LAWAXIS & CO. | Advocates & Legal Consultants, Delhi">
+  <!-- Hero Section -->
+  <section style="background: linear-gradient(120deg, rgba(7,15,36,0.96), rgba(12,25,56,0.92)), url('https://images.unsplash.com/photo-1589829545856-d10d557cf95f?auto=format&fit=crop&w=1600&q=80') center/cover; color: white; padding: 5.5rem 0;">
+    <div class="container" style="display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 3rem; align-items: center;">
+      <div>
+        <span style="display: inline-block; padding: 0.35rem 0.9rem; border: 1px solid rgba(212,175,55,0.5); background: rgba(212,175,55,0.12); color: #d4af37; font-weight: 700; letter-spacing: 1.5px; text-transform: uppercase; font-size: 0.78rem; border-radius: 4px;">Law with Integrity & Precision</span>
+        <h1 style="font-size: clamp(2.1rem, 4.2vw, 3.4rem); margin: 1.1rem 0 1.2rem; line-height: 1.18;">Ethical, Practical & Result-Oriented Legal Counsel.</h1>
+        <p style="color: #cbd5e1; font-size: 1.05rem; margin-bottom: 2rem;">Backed by over 25 years of combined legacy in taxation, compliance, and litigation (formerly DKS & Associates, 2001–2025), <strong>LAWAXIS & CO.</strong> represents clients before Delhi Courts, Tribunals, and statutory authorities.</p>
+        <div style="display: flex; gap: 1rem; flex-wrap: wrap;">
+          <a href="/contact" class="btn-gold">Schedule Consultation</a>
+          <a href="/services" style="border: 1px solid rgba(255,255,255,0.35); padding: 0.65rem 1.4rem; border-radius: 5px; font-weight: 600;">Explore Practice Areas</a>
+        </div>
+      </div>
+
+      <div style="background: rgba(255,255,255,0.05); border: 1px solid rgba(212,175,55,0.3); padding: 2rem; border-radius: 10px; text-align: center;">
+        <img src="/images/logo.png" alt="LAWAXIS & CO." style="max-width: 240px; width: 100%; border-radius: 6px; margin-bottom: 1.25rem;" />
+        <p style="color: #e2e8f0; font-size: 0.92rem;"><strong>Chamber:</strong> A-4/113, Sector-17, Rohini, Delhi – 110089</p>
+        <p style="color: #d4af37; font-size: 0.88rem; margin-top: 0.35rem;">District Courts • Tribunals • Consumer Commissions • Tax Authorities</p>
       </div>
     </div>
   </section>
 
+  <!-- Key Highlights -->
+  <section style="background: var(--navy); color: white; padding: 2.2rem 0; border-top: 1px solid rgba(255,255,255,0.1);">
+    <div class="container" style="display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 1.5rem; text-align: center;">
+      <div>
+        <h3 style="color: var(--gold); font-size: 2rem;">25+ Years</h3>
+        <p style="color: #cbd5e1; font-size: 0.88rem;">Combined Tax & Legal Legacy</p>
+      </div>
+      <div>
+        <h3 style="color: var(--gold); font-size: 2rem;">9+ Verticals</h3>
+        <p style="color: #cbd5e1; font-size: 0.88rem;">Litigation, Tax & Regulatory Practice</p>
+      </div>
+      <div>
+        <h3 style="color: var(--gold); font-size: 2rem;">Delhi NCR</h3>
+        <p style="color: #cbd5e1; font-size: 0.88rem;">Courts, Tribunals & Statutory Forums</p>
+      </div>
+      <div>
+        <h3 style="color: var(--gold); font-size: 2rem;">e-Courts</h3>
+        <p style="color: #cbd5e1; font-size: 0.88rem;">Digital Filing & Case Tracking</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- Core Practice Areas Preview -->
   <section style="background: var(--bg-slate);">
     <div class="container">
-      <div style="text-align: center; margin-bottom: 3rem;">
-        <h2 style="font-size: 2.2rem; color: var(--navy);">Our 5 Core Practice Pillars</h2>
-        <p style="color: var(--text-muted);">Comprehensive legal and corporate solutions under one roof</p>
+      <div style="text-align: center; max-width: 680px; margin: 0 auto 3rem;">
+        <span style="color: var(--gold-dark); font-weight: 700; font-size: 0.82rem; letter-spacing: 1.8px; text-transform: uppercase;">Areas of Practice</span>
+        <h2 style="font-size: 2.2rem; color: var(--navy); margin-top: 0.4rem;">Comprehensive Legal & Taxation Services</h2>
       </div>
-      <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 1.5rem;">
-        <div style="background: white; padding: 2rem; border-radius: 8px; border: 1px solid var(--border);">
-          <h3 style="color: var(--navy); margin-bottom: 0.6rem;">1. Legal Services</h3>
-          <p style="color: var(--text-muted); font-size: 0.93rem; margin-bottom: 1rem;">Civil & commercial litigation, NCLT matters, cheque bounce (NI Act), sale deed registration, and money recovery.</p>
-          <a href="/services" style="color: var(--gold-dark); font-weight: 700; font-size: 0.9rem;">View Details &rarr;</a>
+
+      <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(290px, 1fr)); gap: 1.6rem;">
+        <div style="background: white; padding: 2rem; border-radius: 8px; border: 1px solid var(--border); border-top: 3px solid var(--gold);">
+          <h3 style="color: var(--navy); margin-bottom: 0.6rem; font-size: 1.2rem;">Income Tax, GST & Compliance</h3>
+          <p style="color: var(--text-muted); font-size: 0.93rem;">Income Tax and GST assessments, departmental appeals, statutory audits, and corporate regulatory advisory for SMEs and startups.</p>
         </div>
-        <div style="background: white; padding: 2rem; border-radius: 8px; border: 1px solid var(--border);">
-          <h3 style="color: var(--navy); margin-bottom: 0.6rem;">2. Government Compliances</h3>
-          <p style="color: var(--text-muted); font-size: 0.93rem; margin-bottom: 1rem;">Company/LLP incorporation, annual ROC filings, GST registration & returns, TDS, and PF/ESI compliance.</p>
-          <a href="/services" style="color: var(--gold-dark); font-weight: 700; font-size: 0.9rem;">View Details &rarr;</a>
+        <div style="background: white; padding: 2rem; border-radius: 8px; border: 1px solid var(--border); border-top: 3px solid var(--gold);">
+          <h3 style="color: var(--navy); margin-bottom: 0.6rem; font-size: 1.2rem;">Civil & Commercial Litigation</h3>
+          <p style="color: var(--text-muted); font-size: 0.93rem;">Recovery suits, injunctions, property disputes, contractual enforcement, and representation before District Courts and Tribunals.</p>
         </div>
-        <div style="background: white; padding: 2rem; border-radius: 8px; border: 1px solid var(--border);">
-          <h3 style="color: var(--navy); margin-bottom: 0.6rem;">3. Taxation Advisory</h3>
-          <p style="color: var(--text-muted); font-size: 0.93rem; margin-bottom: 1rem;">Direct & indirect tax planning, TEV (Techno-Economic Viability) studies, tax audits, and appellate representation.</p>
-          <a href="/services" style="color: var(--gold-dark); font-weight: 700; font-size: 0.9rem;">View Details &rarr;</a>
+        <div style="background: white; padding: 2rem; border-radius: 8px; border: 1px solid var(--border); border-top: 3px solid var(--gold);">
+          <h3 style="color: var(--navy); margin-bottom: 0.6rem; font-size: 1.2rem;">Criminal Litigation & Bail</h3>
+          <p style="color: var(--text-muted); font-size: 0.93rem;">Regular & anticipatory bail applications, criminal trials, revisions, and appellate representation across Delhi courts.</p>
         </div>
-        <div style="background: white; padding: 2rem; border-radius: 8px; border: 1px solid var(--border);">
-          <h3 style="color: var(--navy); margin-bottom: 0.6rem;">4. Registered Valuation</h3>
-          <p style="color: var(--text-muted); font-size: 0.93rem; margin-bottom: 1rem;">Property valuation, share valuation for startups/FEMA, and plant & machinery valuation by approved valuers.</p>
-          <a href="/services" style="color: var(--gold-dark); font-weight: 700; font-size: 0.9rem;">View Details &rarr;</a>
+        <div style="background: white; padding: 2rem; border-radius: 8px; border: 1px solid var(--border); border-top: 3px solid var(--gold);">
+          <h3 style="color: var(--navy); margin-bottom: 0.6rem; font-size: 1.2rem;">Cheque Bounce (NI Act)</h3>
+          <p style="color: var(--text-muted); font-size: 0.93rem;">Statutory legal notices, complaint filing, and trial defense/prosecution under Section 138 of the Negotiable Instruments Act.</p>
         </div>
-        <div style="background: white; padding: 2rem; border-radius: 8px; border: 1px solid var(--border);">
-          <h3 style="color: var(--navy); margin-bottom: 0.6rem;">5. Corporate Policies</h3>
-          <p style="color: var(--text-muted); font-size: 0.93rem; margin-bottom: 1rem;">POSH policies, HR handbooks, employment agreements, NDAs, and MSME / industrial policy advisory.</p>
-          <a href="/services" style="color: var(--gold-dark); font-weight: 700; font-size: 0.9rem;">View Details &rarr;</a>
+        <div style="background: white; padding: 2rem; border-radius: 8px; border: 1px solid var(--border); border-top: 3px solid var(--gold);">
+          <h3 style="color: var(--navy); margin-bottom: 0.6rem; font-size: 1.2rem;">Matrimonial & Family Law</h3>
+          <p style="color: var(--text-muted); font-size: 0.93rem;">Mutual consent divorce, contested matrimonial proceedings, maintenance, domestic violence, and child custody matters.</p>
         </div>
+        <div style="background: white; padding: 2rem; border-radius: 8px; border: 1px solid var(--border); border-top: 3px solid var(--gold);">
+          <h3 style="color: var(--navy); margin-bottom: 0.6rem; font-size: 1.2rem;">Consumer, Labour & MACT</h3>
+          <p style="color: var(--text-muted); font-size: 0.93rem;">Consumer Commission complaints, Motor Accident Claims Tribunal (MACT) petitions, and Employees' Compensation disputes.</p>
+        </div>
+      </div>
+
+      <div style="text-align: center; margin-top: 2.5rem;">
+        <a href="/services" class="btn-gold">View All 9 Practice Areas &rarr;</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- Partners Spotlight -->
+  <section>
+    <div class="container">
+      <div style="text-align: center; max-width: 680px; margin: 0 auto 3rem;">
+        <span style="color: var(--gold-dark); font-weight: 700; font-size: 0.82rem; letter-spacing: 1.8px; text-transform: uppercase;">Leadership</span>
+        <h2 style="font-size: 2.2rem; color: var(--navy); margin-top: 0.4rem;">Our Partners</h2>
+      </div>
+
+      <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 2rem; max-width: 920px; margin: 0 auto;">
+        <div style="border: 1px solid var(--border); border-radius: 10px; overflow: hidden; background: var(--bg-slate); text-align: center; padding: 2rem;">
+          <img src="/images/digvijay.png" alt="Adv. Digvijay Kumar Singh" style="width: 150px; height: 180px; object-fit: cover; border-radius: 8px; border: 2px solid var(--gold); margin-bottom: 1.2rem;" />
+          <h3 style="color: var(--navy); font-size: 1.3rem;">Adv. Digvijay Kumar Singh</h3>
+          <p style="color: var(--gold-dark); font-weight: 700; font-size: 0.88rem; margin: 0.25rem 0;">Managing Partner</p>
+          <p style="font-size: 0.84rem; color: var(--text-muted); margin-bottom: 0.8rem;">Enrolment No.: D/3180/2024 (Bar Council of Delhi)</p>
+          <p style="font-size: 0.92rem; color: var(--text-main);">25+ years of combined experience in Taxation, Compliance, and Litigation. Formerly Founder of DKS & Associates (2001–2025).</p>
+        </div>
+
+        <div style="border: 1px solid var(--border); border-radius: 10px; overflow: hidden; background: var(--bg-slate); text-align: center; padding: 2rem;">
+          <img src="/images/pooja.png" alt="Adv. Pooja Jha" style="width: 150px; height: 180px; object-fit: cover; border-radius: 8px; border: 2px solid var(--gold); margin-bottom: 1.2rem;" />
+          <h3 style="color: var(--navy); font-size: 1.3rem;">Adv. Pooja Jha</h3>
+          <p style="color: var(--gold-dark); font-weight: 700; font-size: 0.88rem; margin: 0.25rem 0;">Partner</p>
+          <p style="font-size: 0.84rem; color: var(--text-muted); margin-bottom: 0.8rem;">Enrolment No.: D/817/2025 (Bar Council of Delhi)</p>
+          <p style="font-size: 0.92rem; color: var(--text-main);">Practicing before Delhi Courts and Tribunals in Civil, Matrimonial, Consumer, Legal Drafting, and Regulatory Advisory matters.</p>
+        </div>
+      </div>
+
+      <div style="text-align: center; margin-top: 2.2rem;">
+        <a href="/about" style="color: var(--navy); font-weight: 700; text-decoration: underline;">Read Complete Firm & Partner Profiles &rarr;</a>
       </div>
     </div>
   </section>
