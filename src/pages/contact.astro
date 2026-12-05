@@ -29,7 +29,11 @@ import MainLayout from '../layouts/MainLayout.astro';
             <div>
               <strong>Adv. Digvijay Kumar Singh (Managing Partner)</strong>
               <p>Enrolment No.: D/3180/2024</p>
-              <p><a href="tel:+919310105228">+91-9310105228</a> | <a href="mailto:advdigvijay15@gmail.com">advdigvijay15@gmail.com</a></p>
+              <p>
+                <a href="tel:+919310105228">+91-9310105228</a> | 
+                <a href="tel:+918178068181">+91-8178068181</a>
+              </p>
+              <p><a href="mailto:advdigvijay15@gmail.com">advdigvijay15@gmail.com</a></p>
             </div>
           </div>
 
@@ -50,13 +54,13 @@ import MainLayout from '../layouts/MainLayout.astro';
             </div>
           </div>
 
-          <!-- Embedded Google Map -->
+          <!-- Embedded Google Map with Exact Coordinates -->
           <div class="map-box">
             <iframe
-              title="LAWAXIS & CO. Chamber Location - Sector 17 Rohini Delhi"
-              src="https://maps.google.com/maps?q=A-4%2F113%2C%20Sector-17%2C%20Rohini%2C%20Delhi%20110089&t=&z=16&ie=UTF8&iwloc=&output=embed"
+              title="LAWAXIS & Co. Exact Chamber Location - Sector 17 Rohini Delhi"
+              src="https://maps.google.com/maps?q=LAWAXIS+%26+Co.,+A-4%2F113,+Sector-17,+Rohini,+Delhi+110089&ll=28.7396992,77.1166497&z=18&output=embed"
               width="100%"
-              height="240"
+              height="260"
               style="border:0;"
               allowfullscreen=""
               loading="lazy"
@@ -65,11 +69,16 @@ import MainLayout from '../layouts/MainLayout.astro';
           </div>
 
           <div class="map-actions">
-            <a href="https://share.google/L9WBP467pk9Q1H25k" target="_blank" rel="noopener noreferrer" class="btn-outline-dark">
-              Open in Google Maps App &rarr;
+            <a href="https://www.google.com/maps/place/LAWAXIS+%26+Co./@28.7393972,77.1147432,18.04z/data=!4m10!1m2!2m1!1slaw+axis!3m6!1s0x390d01b51212dc6f:0x74da0d02ff1dcb60!8m2!3d28.7396992!4d77.1166497!15sCghsYXcgYXhpc1oKIghsYXcgYXhpc5IBDmxlZ2FsX3NlcnZpY2VzmgFEQ2k5RFFVbFJRVU52WkVOb2RIbGpSamx2VDI1U2EwNHdSVE5aVmxKelRVWkNNMVZJYjNoTk0yeDRZbmt3TkZadVl4QULgAQD6AQQIABBC!16s%2Fg%2F11ytg8920z?hl=en-US&entry=ttu" target="_blank" rel="noopener noreferrer" class="btn-outline-dark">
+              View Exact Pin on Maps
             </a>
-            <a href="https://wa.me/919310105228?text=Hello%20LAWAXIS%20%26%20CO.%2C%20I%20would%20like%20to%20schedule%20a%20legal%20consultation." target="_blank" rel="noopener noreferrer" class="btn-whatsapp">
-              Direct WhatsApp Chat
+            <a href="https://www.google.com/maps/dir/?api=1&destination=28.7396992,77.1166497" target="_blank" rel="noopener noreferrer" class="btn-directions">
+              Get Directions &rarr;
+            </a>
+          </div>
+          <div style="margin-top: 0.75rem;">
+            <a href="https://wa.me/919310105228?text=Hello%20LAWAXIS%20%26%20CO.%2C%20I%20would%20like%20to%20schedule%20a%20legal%20consultation." target="_blank" rel="noopener noreferrer" class="btn-whatsapp" style="display: block;">
+              Direct WhatsApp Chat (+91-9310105228)
             </a>
           </div>
         </div>
@@ -119,7 +128,7 @@ import MainLayout from '../layouts/MainLayout.astro';
             <div class="form-group">
               <label for="preferredPartner">Preferred Counsel</label>
               <select id="preferredPartner" name="Preferred_Counsel">
-                <option value="Adv. Digvijay Kumar Singh (+91-9310105228)">Adv. Digvijay Kumar Singh (Managing Partner)</option>
+                <option value="Adv. Digvijay Kumar Singh (+91-9310105228 / +91-8178068181)">Adv. Digvijay Kumar Singh (Managing Partner)</option>
                 <option value="Adv. Pooja Jha (+91-9599301902)">Adv. Pooja Jha (Partner)</option>
                 <option value="Any Available Partner">Any Available Partner</option>
               </select>
@@ -203,7 +212,7 @@ import MainLayout from '../layouts/MainLayout.astro';
     .info-item p {
       color: var(--text-muted);
       font-size: 0.9rem;
-      margin: 0.1rem 0;
+      margin: 0.15rem 0;
     }
     .info-item a {
       color: var(--gold-dark);
@@ -219,30 +228,41 @@ import MainLayout from '../layouts/MainLayout.astro';
       border: 1px solid var(--border);
     }
     .map-actions {
-      display: flex;
+      display: grid;
+      grid-template-columns: 1fr 1fr;
       gap: 0.75rem;
       margin-top: 1rem;
-      flex-wrap: wrap;
     }
     .btn-outline-dark {
-      flex: 1;
       text-align: center;
-      padding: 0.65rem 1rem;
+      padding: 0.65rem 0.9rem;
       border: 1px solid var(--navy);
       color: var(--navy);
       border-radius: 6px;
       font-weight: 600;
-      font-size: 0.88rem;
+      font-size: 0.86rem;
       transition: 0.25s;
     }
     .btn-outline-dark:hover {
       background: var(--navy);
       color: var(--white);
     }
-    .btn-whatsapp {
-      flex: 1;
+    .btn-directions {
       text-align: center;
-      padding: 0.65rem 1rem;
+      padding: 0.65rem 0.9rem;
+      background: var(--navy);
+      color: var(--white);
+      border-radius: 6px;
+      font-weight: 600;
+      font-size: 0.86rem;
+      transition: 0.25s;
+    }
+    .btn-directions:hover {
+      background: var(--navy-light);
+    }
+    .btn-whatsapp {
+      text-align: center;
+      padding: 0.7rem 1rem;
       background: #16a34a;
       color: var(--white);
       border-radius: 6px;
@@ -312,7 +332,7 @@ import MainLayout from '../layouts/MainLayout.astro';
       color: #15803d;
     }
     @media (max-width: 880px) {
-      .contact-grid, .form-row, .btn-group {
+      .contact-grid, .form-row, .btn-group, .map-actions {
         grid-template-columns: 1fr;
       }
       .chamber-card, .form-card {
@@ -340,7 +360,6 @@ import MainLayout from '../layouts/MainLayout.astro';
         return;
       }
 
-      // Route to selected partner's WhatsApp number
       const targetNumber = partner.includes('Pooja') ? '919599301902' : '919310105228';
       const text = `*New Consultation Request - LAWAXIS & CO.*%0A%0A*Name:* ${encodeURIComponent(name)}%0A*Phone:* ${encodeURIComponent(phone)}%0A*Practice Area:* ${encodeURIComponent(area)}%0A*Preferred Counsel:* ${encodeURIComponent(partner)}%0A*Brief:* ${encodeURIComponent(brief)}`;
 
