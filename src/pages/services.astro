@@ -1,32 +1,70 @@
 ---
 import MainLayout from '../layouts/MainLayout.astro';
-const services = [
-  { cat: "Legal Services", name: "Cheque Bounce & Money Recovery", desc: "Representation under Section 138 NI Act and summary suits for commercial debt recovery." },
-  { cat: "Legal Services", name: "Sale Deed & Property Registration", desc: "Title verification, drafting of sale/lease deeds, and sub-registrar execution." },
-  { cat: "Legal Services", name: "Mutual Consent Divorce & Family Law", desc: "Confidential mediation and representation under BNSS / BNS frameworks." },
-  { cat: "Government Compliances", name: "ROC & MCA Annual Compliance", desc: "Company incorporation, DIR-3 KYC, AOC-4, MGT-7, and board secretarial compliance." },
-  { cat: "Government Compliances", name: "GST, TDS, PF & ESI Filings", desc: "End-to-end monthly/quarterly statutory filings and labor law compliance." },
-  { cat: "Taxation", name: "TEV Study & Tax Restructuring", desc: "Techno-Economic Viability reports, income tax scrutiny, and GST appellate support." },
-  { cat: "Valuation", name: "Property, Shares & Plant Valuation", desc: "Certified valuation reports for banking, mergers, and regulatory filings." },
-  { cat: "Policies", name: "Corporate & HR Policy Drafting", desc: "Custom POSH policies, vendor contracts, ESOP schemes, and privacy policies." }
+
+const practiceAreas = [
+  {
+    title: "Income Tax, GST, VAT & Regulatory Compliance",
+    tag: "Taxation & Corporate",
+    desc: "Representation in Income Tax and GST assessments, departmental notices, appellate proceedings, tax compliance audits, and ongoing regulatory advisory for businesses, startups, and SMEs."
+  },
+  {
+    title: "Civil Litigation & Recovery Matters",
+    tag: "Civil Law",
+    desc: "Summary suits, commercial money recovery, permanent & mandatory injunctions, partition, property disputes, and civil appeals before District Courts and Tribunals."
+  },
+  {
+    title: "Consumer Protection Litigation",
+    tag: "Consumer Commissions",
+    desc: "Filing and defending consumer complaints involving deficiency of service, unfair trade practices, real estate delays, and insurance claims before District & State Commissions."
+  },
+  {
+    title: "Criminal Litigation, Bail, Trial, Revision & Appeals",
+    tag: "Criminal Law",
+    desc: "Anticipatory and regular bail matters, quashing petitions, criminal trials, magistrate court representation, criminal revisions, and appellate advocacy."
+  },
+  {
+    title: "Matrimonial & Family Law",
+    tag: "Family Courts",
+    desc: "Mutual consent divorce petitions, contested divorce, maintenance under BNSS/CrPC, domestic violence proceedings, restitution of conjugal rights, and child custody."
+  },
+  {
+    title: "Negotiable Instruments Act (Cheque Bounce)",
+    tag: "Section 138 NI Act",
+    desc: "Drafting statutory demand notices, instituting criminal complaints under Section 138 NI Act, compounding settlements, and trial representation for complainants and accused."
+  },
+  {
+    title: "Labour Law, Employees Compensation & MACT",
+    tag: "Tribunals & Labour",
+    desc: "Motor Accident Claims Tribunal (MACT) compensation claims, Employees' Compensation Act proceedings, industrial disputes, and workplace statutory compliance."
+  },
+  {
+    title: "Legal Drafting, Contracts & Opinions",
+    tag: "Documentation",
+    desc: "Precision drafting of commercial agreements, partnership deeds, MOUs, legal notices, plaints, written statements, replies, petitions, and formal legal opinions."
+  },
+  {
+    title: "e-Filing & Court Practice",
+    tag: "Digital Litigation",
+    desc: "End-to-end e-Courts digital filing, scrutiny defect curing, online case tracking, and certified copy procurement across Delhi courts and statutory portals."
+  }
 ];
 ---
-<MainLayout title="Our Services | LAWAXIS & Co.">
+<MainLayout title="Practice Areas | LAWAXIS & CO.">
   <div class="page-banner">
-    <h1>Practice Areas & Services</h1>
-    <p>Dedicated Advocates, Company Secretaries, Chartered Accountants & Approved Valuers</p>
+    <h1>Core Practice Areas</h1>
+    <p>Comprehensive litigation, taxation, drafting, and regulatory representation across Delhi Courts & Tribunals</p>
   </div>
 
-  <section>
-    <div class="container" style="display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 1.75rem;">
-      {services.map(item => (
-        <div style="border: 1px solid var(--border); border-radius: 8px; padding: 2rem; display: flex; flex-direction: column; justify-content: space-between;">
+  <section style="background: var(--bg-slate);">
+    <div class="container" style="display: grid; grid-template-columns: repeat(auto-fit, minmax(320px, 1fr)); gap: 1.8rem;">
+      {practiceAreas.map(area => (
+        <div style="background: white; border: 1px solid var(--border); border-radius: 8px; padding: 2rem; display: flex; flex-direction: column; justify-content: space-between; box-shadow: 0 4px 12px rgba(0,0,0,0.03);">
           <div>
-            <span style="font-size: 0.75rem; font-weight: 700; color: var(--gold-dark); text-transform: uppercase; letter-spacing: 1px;">{item.cat}</span>
-            <h3 style="color: var(--navy); margin: 0.4rem 0 0.75rem; font-size: 1.25rem;">{item.name}</h3>
-            <p style="color: var(--text-muted); font-size: 0.93rem; margin-bottom: 1.5rem;">{item.desc}</p>
+            <span style="font-size: 0.75rem; font-weight: 700; color: var(--gold-dark); text-transform: uppercase; letter-spacing: 1.2px;">{area.tag}</span>
+            <h3 style="color: var(--navy); margin: 0.45rem 0 0.85rem; font-size: 1.25rem;">{area.title}</h3>
+            <p style="color: var(--text-muted); font-size: 0.94rem; margin-bottom: 1.5rem;">{area.desc}</p>
           </div>
-          <a href="/contact" class="btn-gold" style="text-align: center;">Consult Now</a>
+          <a href={`/contact?service=${encodeURIComponent(area.title)}`} class="btn-gold" style="text-align: center;">Request Consultation</a>
         </div>
       ))}
     </div>
