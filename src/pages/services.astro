@@ -1,0 +1,34 @@
+---
+import MainLayout from '../layouts/MainLayout.astro';
+const services = [
+  { cat: "Legal Services", name: "Cheque Bounce & Money Recovery", desc: "Representation under Section 138 NI Act and summary suits for commercial debt recovery." },
+  { cat: "Legal Services", name: "Sale Deed & Property Registration", desc: "Title verification, drafting of sale/lease deeds, and sub-registrar execution." },
+  { cat: "Legal Services", name: "Mutual Consent Divorce & Family Law", desc: "Confidential mediation and representation under BNSS / BNS frameworks." },
+  { cat: "Government Compliances", name: "ROC & MCA Annual Compliance", desc: "Company incorporation, DIR-3 KYC, AOC-4, MGT-7, and board secretarial compliance." },
+  { cat: "Government Compliances", name: "GST, TDS, PF & ESI Filings", desc: "End-to-end monthly/quarterly statutory filings and labor law compliance." },
+  { cat: "Taxation", name: "TEV Study & Tax Restructuring", desc: "Techno-Economic Viability reports, income tax scrutiny, and GST appellate support." },
+  { cat: "Valuation", name: "Property, Shares & Plant Valuation", desc: "Certified valuation reports for banking, mergers, and regulatory filings." },
+  { cat: "Policies", name: "Corporate & HR Policy Drafting", desc: "Custom POSH policies, vendor contracts, ESOP schemes, and privacy policies." }
+];
+---
+<MainLayout title="Our Services | LAWAXIS & Co.">
+  <div class="page-banner">
+    <h1>Practice Areas & Services</h1>
+    <p>Dedicated Advocates, Company Secretaries, Chartered Accountants & Approved Valuers</p>
+  </div>
+
+  <section>
+    <div class="container" style="display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 1.75rem;">
+      {services.map(item => (
+        <div style="border: 1px solid var(--border); border-radius: 8px; padding: 2rem; display: flex; flex-direction: column; justify-content: space-between;">
+          <div>
+            <span style="font-size: 0.75rem; font-weight: 700; color: var(--gold-dark); text-transform: uppercase; letter-spacing: 1px;">{item.cat}</span>
+            <h3 style="color: var(--navy); margin: 0.4rem 0 0.75rem; font-size: 1.25rem;">{item.name}</h3>
+            <p style="color: var(--text-muted); font-size: 0.93rem; margin-bottom: 1.5rem;">{item.desc}</p>
+          </div>
+          <a href="/contact" class="btn-gold" style="text-align: center;">Consult Now</a>
+        </div>
+      ))}
+    </div>
+  </section>
+</MainLayout>
