@@ -1,58 +1,108 @@
 ---
 import MainLayout from '../layouts/MainLayout.astro';
 ---
-<MainLayout title="Contact & Consultation | LAWAXIS & Co.">
+<MainLayout title="Contact & Consultation | LAWAXIS & CO.">
   <div class="page-banner">
-    <h1>Book a Consultation</h1>
-    <p>Reach out to our legal and corporate advisory desk in New Delhi</p>
+    <h1>Contact & Consultation</h1>
+    <p>Visit our chamber in Sector-17, Rohini, Delhi or send your query directly</p>
   </div>
 
   <section>
     <div class="container" style="display: grid; grid-template-columns: repeat(auto-fit, minmax(320px, 1fr)); gap: 3rem;">
+      <!-- Chamber Info -->
       <div>
-        <h2 style="color: var(--navy); margin-bottom: 1rem;">Chamber & Office Details</h2>
-        <p style="margin-bottom: 1rem;"><strong>Firm:</strong> LAWAXIS & Co.</p>
-        <p style="margin-bottom: 1rem;"><strong>Principal:</strong> Adv. DigVijay Singh</p>
-        <p style="margin-bottom: 1rem;"><strong>Address:</strong> A-4/113, Pocket 4, Sector 17, Rohini, New Delhi - 110089</p>
-        <p style="margin-bottom: 1rem;"><strong>Email:</strong> info@lawaxis.co.in</p>
-        <p><strong>Hours:</strong> Monday – Saturday (10:00 AM – 7:00 PM)</p>
+        <h2 style="color: var(--navy); margin-bottom: 1.25rem; font-size: 1.8rem;">Chamber Details</h2>
+
+        <div style="background: var(--bg-slate); padding: 1.5rem; border-radius: 8px; border: 1px solid var(--border); margin-bottom: 1.5rem;">
+          <h3 style="color: var(--navy); font-size: 1.15rem; margin-bottom: 0.5rem;">LAWAXIS & CO.</h3>
+          <p style="color: var(--text-muted); font-size: 0.95rem; margin-bottom: 1rem;">
+            <strong>Address:</strong> A-4/113, Pocket 4, Sector-17, Rohini, Delhi – 110089
+          </p>
+          <a href="https://maps.app.goo.gl/VkSYaFN2rPdHS8gp6?g_st=aw" target="_blank" rel="noopener" class="btn-gold" style="font-size: 0.88rem;">
+            Open Location in Google Maps &rarr;
+          </a>
+        </div>
+
+        <div style="border: 1px solid var(--border); padding: 1.5rem; border-radius: 8px; margin-bottom: 1rem;">
+          <h4 style="color: var(--navy); margin-bottom: 0.3rem;">Adv. Digvijay Kumar Singh (Managing Partner)</h4>
+          <p style="font-size: 0.9rem; color: var(--text-muted);">Enrolment No.: D/3180/2024</p>
+          <p style="font-size: 0.94rem; margin-top: 0.4rem;"><strong>Mobile / WhatsApp:</strong> <a href="tel:+919310105228" style="color: var(--gold-dark); font-weight: 600;">+91-9310105228</a></p>
+          <p style="font-size: 0.94rem;"><strong>Email:</strong> <a href="mailto:advdigvijay15@gmail.com" style="color: var(--navy);">advdigvijay15@gmail.com</a></p>
+        </div>
+
+        <div style="border: 1px solid var(--border); padding: 1.5rem; border-radius: 8px;">
+          <h4 style="color: var(--navy); margin-bottom: 0.3rem;">Adv. Pooja Jha (Partner)</h4>
+          <p style="font-size: 0.9rem; color: var(--text-muted);">Enrolment No.: D/817/2025</p>
+          <p style="font-size: 0.94rem; margin-top: 0.4rem;"><strong>Mobile / WhatsApp:</strong> <a href="tel:+919599301902" style="color: var(--gold-dark); font-weight: 600;">+91-9599301902</a></p>
+          <p style="font-size: 0.94rem;"><strong>Email:</strong> <a href="mailto:advpoojajha1@gmail.com" style="color: var(--navy);">advpoojajha1@gmail.com</a></p>
+        </div>
       </div>
 
-      <form id="contactForm" style="background: var(--bg-slate); padding: 2rem; border-radius: 8px; border: 1px solid var(--border);">
-        <div style="margin-bottom: 1rem;">
-          <label style="display: block; font-weight: 600; margin-bottom: 0.3rem;">Full Name *</label>
-          <input type="text" required style="width: 100%; padding: 0.7rem; border: 1px solid var(--border); border-radius: 5px;" />
-        </div>
-        <div style="margin-bottom: 1rem;">
-          <label style="display: block; font-weight: 600; margin-bottom: 0.3rem;">Phone / WhatsApp *</label>
-          <input type="tel" required style="width: 100%; padding: 0.7rem; border: 1px solid var(--border); border-radius: 5px;" />
-        </div>
-        <div style="margin-bottom: 1rem;">
-          <label style="display: block; font-weight: 600; margin-bottom: 0.3rem;">Service Required</label>
-          <select style="width: 100%; padding: 0.7rem; border: 1px solid var(--border); border-radius: 5px;">
-            <option>Legal Services & Litigation</option>
-            <option>ROC / MCA / GST Compliance</option>
-            <option>Taxation & Audit</option>
-            <option>Property / Share Valuation</option>
-            <option>Corporate Policies</option>
-          </select>
-        </div>
-        <div style="margin-bottom: 1.25rem;">
-          <label style="display: block; font-weight: 600; margin-bottom: 0.3rem;">Case / Query Summary *</label>
-          <textarea rows="4" required style="width: 100%; padding: 0.7rem; border: 1px solid var(--border); border-radius: 5px;"></textarea>
-        </div>
-        <button type="submit" class="btn-gold" style="width: 100%;">Submit Request</button>
-        <p id="msg" style="margin-top: 1rem; color: #15803d; font-weight: 600;"></p>
-      </form>
+      <!-- Consultation Form (Sends Directly to WhatsApp) -->
+      <div style="background: var(--bg-slate); padding: 2.25rem; border-radius: 10px; border: 1px solid var(--border);">
+        <h2 style="color: var(--navy); margin-bottom: 0.5rem; font-size: 1.6rem;">Request an Appointment</h2>
+        <p style="color: var(--text-muted); font-size: 0.9rem; margin-bottom: 1.5rem;">Fill in your details to initiate a direct consultation request via WhatsApp.</p>
+
+        <form id="waConsultForm">
+          <div style="margin-bottom: 1rem;">
+            <label style="display: block; font-weight: 600; font-size: 0.88rem; margin-bottom: 0.35rem;">Full Name *</label>
+            <input type="text" id="clientName" required placeholder="Enter your full name" style="width: 100%; padding: 0.75rem; border: 1px solid var(--border); border-radius: 5px;" />
+          </div>
+
+          <div style="margin-bottom: 1rem;">
+            <label style="display: block; font-weight: 600; font-size: 0.88rem; margin-bottom: 0.35rem;">Contact Number *</label>
+            <input type="tel" id="clientPhone" required placeholder="+91 98XXXXXXXX" style="width: 100%; padding: 0.75rem; border: 1px solid var(--border); border-radius: 5px;" />
+          </div>
+
+          <div style="margin-bottom: 1rem;">
+            <label style="display: block; font-weight: 600; font-size: 0.88rem; margin-bottom: 0.35rem;">Practice Area</label>
+            <select id="practiceSelect" style="width: 100%; padding: 0.75rem; border: 1px solid var(--border); border-radius: 5px;">
+              <option>Income Tax, GST, VAT & Regulatory Compliance</option>
+              <option>Civil Litigation & Recovery Matters</option>
+              <option>Consumer Protection Litigation</option>
+              <option>Criminal Litigation, Bail, Trial, Revision & Appeals</option>
+              <option>Matrimonial & Family Law</option>
+              <option>Negotiable Instruments Act (Cheque Bounce)</option>
+              <option>Labour Law, Employees Compensation & MACT</option>
+              <option>Legal Drafting, Contracts & Opinions</option>
+              <option>e-Filing & Court Practice</option>
+            </select>
+          </div>
+
+          <div style="margin-bottom: 1.25rem;">
+            <label style="display: block; font-weight: 600; font-size: 0.88rem; margin-bottom: 0.35rem;">Brief Summary of Matter *</label>
+            <textarea id="matterDesc" rows="4" required placeholder="Briefly describe your legal or taxation query..." style="width: 100%; padding: 0.75rem; border: 1px solid var(--border); border-radius: 5px;"></textarea>
+          </div>
+
+          <button type="submit" class="btn-gold" style="width: 100%; font-size: 1rem;">Send via WhatsApp</button>
+        </form>
+      </div>
     </div>
   </section>
 
   <script>
-    document.getElementById('contactForm')?.addEventListener('submit', (e) => {
+    // Auto-select service from URL query param if clicked from Practice Areas page
+    const params = new URLSearchParams(window.location.search);
+    const preselected = params.get('service');
+    const selectEl = document.getElementById('practiceSelect') as HTMLSelectElement | null;
+    if (preselected && selectEl) {
+      for (let i = 0; i < selectEl.options.length; i++) {
+        if (selectEl.options[i].text === preselected) {
+          selectEl.selectedIndex = i;
+          break;
+        }
+      }
+    }
+
+    document.getElementById('waConsultForm')?.addEventListener('submit', (e) => {
       e.preventDefault();
-      const msg = document.getElementById('msg');
-      if (msg) msg.textContent = "Thank you! Your consultation request has been submitted.";
-      (e.target as HTMLFormElement).reset();
+      const name = (document.getElementById('clientName') as HTMLInputElement).value.trim();
+      const phone = (document.getElementById('clientPhone') as HTMLInputElement).value.trim();
+      const area = selectEl ? selectEl.value : '';
+      const desc = (document.getElementById('matterDesc') as HTMLTextAreaElement).value.trim();
+
+      const text = `Hello LAWAXIS & CO.,%0A*Name:* ${encodeURIComponent(name)}%0A*Phone:* ${encodeURIComponent(phone)}%0A*Practice Area:* ${encodeURIComponent(area)}%0A*Matter:* ${encodeURIComponent(desc)}`;
+      window.open(`https://wa.me/919310105228?text=${text}`, '_blank');
     });
   </script>
 </MainLayout>
