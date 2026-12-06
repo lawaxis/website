@@ -30,7 +30,6 @@ import MainLayout from '../layouts/MainLayout.astro';
               <strong>Adv. Digvijay Kumar Singh (Managing Partner)</strong>
               <p>Enrolment No.: D/3180/2024</p>
               <p>
-                <a href="tel:+919310105228">+91-9310105228</a> | 
                 <a href="tel:+918178068181">+91-8178068181</a>
               </p>
               <p><a href="mailto:advdigvijay15@gmail.com">advdigvijay15@gmail.com</a></p>
@@ -77,8 +76,8 @@ import MainLayout from '../layouts/MainLayout.astro';
             </a>
           </div>
           <div style="margin-top: 0.75rem;">
-            <a href="https://wa.me/919310105228?text=Hello%20LAWAXIS%20%26%20CO.%2C%20I%20would%20like%20to%20schedule%20a%20legal%20consultation." target="_blank" rel="noopener noreferrer" class="btn-whatsapp" style="display: block;">
-              Direct WhatsApp Chat (+91-9310105228)
+            <a href="https://wa.me/918178068181?text=Hello%20LAWAXIS%20%26%20CO.%2C%20I%20would%20like%20to%20schedule%20a%20legal%20consultation." target="_blank" rel="noopener noreferrer" class="btn-whatsapp" style="display: block;">
+              Direct WhatsApp Chat (+91-8178068181)
             </a>
           </div>
         </div>
@@ -128,7 +127,7 @@ import MainLayout from '../layouts/MainLayout.astro';
             <div class="form-group">
               <label for="preferredPartner">Preferred Counsel</label>
               <select id="preferredPartner" name="Preferred_Counsel">
-                <option value="Adv. Digvijay Kumar Singh (+91-9310105228 / +91-8178068181)">Adv. Digvijay Kumar Singh (Managing Partner)</option>
+                <option value="Adv. Digvijay Kumar Singh (+91-8178068181 / +91-8178068181)">Adv. Digvijay Kumar Singh (Managing Partner)</option>
                 <option value="Adv. Pooja Jha (+91-9599301902)">Adv. Pooja Jha (Partner)</option>
                 <option value="Any Available Partner">Any Available Partner</option>
               </select>
@@ -360,7 +359,7 @@ import MainLayout from '../layouts/MainLayout.astro';
         return;
       }
 
-      const targetNumber = partner.includes('Pooja') ? '919599301902' : '919310105228';
+      const targetNumber = partner.includes('Pooja') ? '919599301902' : '918178068181';
       const text = `*New Consultation Request - LAWAXIS & CO.*%0A%0A*Name:* ${encodeURIComponent(name)}%0A*Phone:* ${encodeURIComponent(phone)}%0A*Practice Area:* ${encodeURIComponent(area)}%0A*Preferred Counsel:* ${encodeURIComponent(partner)}%0A*Brief:* ${encodeURIComponent(brief)}`;
 
       window.open(`https://wa.me/${targetNumber}?text=${text}`, '_blank');
